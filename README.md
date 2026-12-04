@@ -2,6 +2,9 @@
 
 Projet pour la **Nuit de l'Info 2026** (sujet national + défi Cyberg « IA qu'à demander »).
 
+**▶ Visiter le musée en ligne : <https://musee-2046-51745918307.europe-west1.run.app>**
+· serveur MCP : `https://musee-2046-51745918307.europe-west1.run.app/mcp/`
+
 Vous revenez de 2046 : visitez en 3D, à la première personne, un musée des inventions et découvertes
 qui ont marqué l'Humanité entre 2006 et 2046. Les œuvres marquées **FUTUR** sont des « souvenirs du futur ».
 D'autres **visiteurs (PNJ)** flânent dans les salles : ils commentent les œuvres, discutent entre eux,
