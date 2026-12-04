@@ -49,7 +49,9 @@ export function createNpcVoice({ onLine = () => {}, onState = () => {}, onError 
         try {
           detail = (await res.json()).detail ?? detail;
         } catch {}
-        throw new Error(detail);
+        const error = new Error(detail);
+        error.quota = res.status === 429; // plafond de coût atteint : message à montrer tel quel
+        throw error;
       }
       const { url, token } = await res.json();
       const r = new Room({ adaptiveStream: true, dynacast: true });

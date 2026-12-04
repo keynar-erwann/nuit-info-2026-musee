@@ -281,7 +281,7 @@ async function startTalk(npc) {
     console.warn('Voix indisponible', err);
     if (talk === t) {
       dialogue.setState('idle');
-      dialogue.setNote('Voix indisponible : la réplique reste affichée, mais le visiteur ne peut pas répondre pour l\'instant.');
+      dialogue.setNote(err?.quota ? err.message : 'Voix indisponible : la réplique reste affichée, mais le visiteur ne peut pas répondre pour l\'instant.');
     }
   }
 }

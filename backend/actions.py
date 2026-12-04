@@ -48,14 +48,124 @@ def api_key_valid(candidate: str | None) -> bool:
 _hits: dict[str, list[float]] = {}
 
 
-def rate_limit(bucket: str, limit: int, per_seconds: float) -> None:
+def rate_limit(bucket: str, limit: int, per_seconds: float, message: str | None = None) -> None:
     now = time.time()
     with _lock:
         hits = [t for t in _hits.get(bucket, []) if now - t < per_seconds]
         if len(hits) >= limit:
-            raise ActionError("Trop de demandes : réessayez dans un instant.")
+            raise ActionError(message or "Trop de demandes : réessayez dans un instant.")
         hits.append(now)
         _hits[bucket] = hits
+
+
+def usage(bucket: str, per_seconds: float) -> int:
+    now = time.time()
+    with _lock:
+        return sum(1 for t in _hits.get(bucket, []) if now - t < per_seconds)
+
+
+# --- Plafonds de coût (services payants : voix temps réel et synthèse vocale) ------------------
+# Compteurs en mémoire, par instance du serveur. 0 = service coupé.
+
+def _limit(name: str, default: int) -> int:
+    try:
+        return max(0, int(os.getenv(name, default)))
+    except ValueError:
+        return default
+
+
+# Tarifs LiveKit (offre Build, décembre 2026), en dollars : sert à ESTIMER la dépense.
+PRICE_STT_PER_MIN = 0.0048  # Deepgram Nova-3
+PRICE_LLM_IN_PER_M, PRICE_LLM_CACHED_PER_M, PRICE_LLM_OUT_PER_M = 0.40, 0.10, 1.60  # GPT-4.1 mini
+PRICE_TTS_PER_M_CHARS = 48.0  # Gradium
+PRICE_SESSION_PER_MIN = 0.0105  # session d'agent + connexion WebRTC
+
+_spend: dict[str, dict[str, float]] = {}  # jour (UTC) -> source -> dollars
+
+
+def _today() -> str:
+    return time.strftime("%Y-%m-%d", time.gmtime())
+
+
+def budget_limit() -> float:
+    try:
+        return max(0.0, float(os.getenv("BUDGET_DAILY_USD", "1.00")))
+    except ValueError:
+        return 1.0
+
+
+def record_spend(source: str, usd_total: float) -> None:
+    """Dépense cumulée d'une source (une conversation) : on garde le plus grand total reçu."""
+    with _lock:
+        day = _spend.setdefault(_today(), {})
+        day[source] = max(day.get(source, 0.0), float(usd_total))
+        for old in [d for d in _spend if d != _today()]:
+            del _spend[old]
+
+
+def add_spend(source: str, usd: float) -> None:
+    with _lock:
+        day = _spend.setdefault(_today(), {})
+        day[source] = day.get(source, 0.0) + float(usd)
+
+
+def budget() -> dict[str, Any]:
+    """Dépense estimée du jour pour les voix (conversations + synthèse d'ambiance) face au budget."""
+    with _lock:
+        spent = sum(_spend.get(_today(), {}).values())
+    limit = budget_limit()
+    return {
+        "depense_usd": round(spent, 4),
+        "budget_usd": limit,
+        "restant_usd": round(max(0.0, limit - spent), 4),
+        "epuise": spent >= limit,
+    }
+
+
+def _money(value: float) -> str:
+    return f"{value:.2f}".replace(".", ",") + " $"
+
+
+def budget_message() -> str:
+    b = budget()
+    return (
+        f"Le budget voix du musée est épuisé pour aujourd'hui ({_money(b['depense_usd'])} dépensés sur "
+        f"{_money(b['budget_usd'])}) : les voix des visiteurs coûtent de l'argent à chaque phrase. "
+        "Elles reviennent demain ; les répliques écrites et les fiches des œuvres restent disponibles."
+    )
+
+
+VOICE_TOO_MANY = (
+    "Pour partager le budget voix entre tous les visiteurs, vos conversations à voix haute font une "
+    "pause d'une heure. Les répliques écrites et les fiches restent disponibles."
+)
+
+
+def check_budget() -> None:
+    if budget()["epuise"]:
+        raise ActionError(budget_message())
+
+
+def take_voice_session(client: str) -> None:
+    """Avant d'ouvrir une conversation vocale (jeton LiveKit) : budget du jour, puis plafonds."""
+    check_budget()
+    rate_limit(f"voice:ip:{client}", _limit("VOICE_HOURLY_LIMIT_PER_VISITOR", 6), 3600, VOICE_TOO_MANY)
+    rate_limit("voice:day", _limit("VOICE_DAILY_LIMIT", 150), 86400, budget_message())
+
+
+def take_tts_synthesis(characters: int) -> None:
+    """Avant de synthétiser une réplique d'ambiance absente du cache : vérifie puis impute le coût."""
+    check_budget()
+    rate_limit("tts:day", _limit("TTS_DAILY_LIMIT", 400), 86400, "Quota de synthèse vocale atteint pour aujourd'hui.")
+    add_spend("ambiance", characters * PRICE_TTS_PER_M_CHARS / 1_000_000)
+
+
+def quotas() -> dict[str, Any]:
+    return {
+        "budget": budget(),
+        "conversations": {"ouvertes": usage("voice:day", 86400), "plafond_jour": _limit("VOICE_DAILY_LIMIT", 150)},
+        "syntheses": {"faites": usage("tts:day", 86400), "plafond_jour": _limit("TTS_DAILY_LIMIT", 400)},
+    }
 
 
 # --- Nettoyage des textes ------------------------------------------------------------------

@@ -30,6 +30,7 @@ from pathlib import Path
 
 # Préchargé : le client MCP l'importe paresseusement au premier appel d'outil, ce qui bloquait
 # la boucle d'événements ~100 ms en pleine conversation.
+import aiohttp
 import jsonschema.validators  # noqa: F401
 from dotenv import load_dotenv
 from livekit import rtc
@@ -74,6 +75,7 @@ from livekit.agents import (
     room_io,
 )
 
+import actions
 import dialogue
 import museum
 
@@ -181,6 +183,43 @@ def npc_instructions(npc: dict, artwork_id: str | None) -> str:
 # --- Agents ------------------------------------------------------------------------------
 
 
+# Plafond de coût par visite : au-delà, les PNJ prennent congé (STT, LLM et TTS ne tournent plus).
+MAX_TALK_SECONDS = int(os.getenv("AGENT_MAX_TALK_SECONDS", "600"))
+MAX_TURNS = int(os.getenv("AGENT_MAX_TURNS", "40"))
+LIMIT_LINE = (
+    "Je dois vous laisser : nos voix coûtent un peu d'argent au musée, et le budget prévu pour "
+    "aujourd'hui est épuisé. Les fiches des œuvres restent là pour la suite de votre visite."
+)
+# Rapport de dépense au site (qui tient le budget du jour) : SITE_URL + MCP_API_KEY.
+SITE_URL = os.getenv("SITE_URL", "").rstrip("/")
+USAGE_REPORT_SECONDS = 15
+
+
+class CostMeter:
+    """Dépense estimée d'une conversation, d'après les mesures de LiveKit et les tarifs d'actions.py."""
+
+    def __init__(self) -> None:
+        self.started = time.monotonic()
+        self.usage_usd = 0.0
+
+    def add(self, mt) -> None:
+        if mt.type == "llm_metrics":
+            cached = getattr(mt, "prompt_cached_tokens", 0) or 0
+            self.usage_usd += (
+                (mt.prompt_tokens - cached) * actions.PRICE_LLM_IN_PER_M
+                + cached * actions.PRICE_LLM_CACHED_PER_M
+                + mt.completion_tokens * actions.PRICE_LLM_OUT_PER_M
+            ) / 1_000_000
+        elif mt.type == "tts_metrics":
+            self.usage_usd += mt.characters_count * actions.PRICE_TTS_PER_M_CHARS / 1_000_000
+        elif mt.type == "stt_metrics":
+            self.usage_usd += mt.audio_duration / 60 * actions.PRICE_STT_PER_MIN
+
+    @property
+    def total_usd(self) -> float:
+        return self.usage_usd + (time.monotonic() - self.started) / 60 * actions.PRICE_SESSION_PER_MIN
+
+
 class NpcAgent(Agent):
     """L'agent qui prête sa voix aux PNJ. Il change de personnage sur place (instructions, voix,
     mémoire de conversation) plutôt que par `session.update_agent` : pas de transition d'activité
@@ -190,10 +229,33 @@ class NpcAgent(Agent):
         super().__init__(instructions="Tu restes silencieux.")
         self.npc: dict | None = None
         self.artwork_id: str | None = None
+        self.turns = 0
+        self.talk_seconds = 0.0
+        self.talk_since: float | None = None
+        self.budget_closed = False  # le site a signalé que le budget du jour est épuisé
+
+    @property
+    def exhausted(self) -> bool:
+        """Budget de conversation de cette visite épuisé (durée cumulée ou nombre de réponses)."""
+        running = time.monotonic() - self.talk_since if self.talk_since is not None else 0.0
+        return self.budget_closed or self.turns >= MAX_TURNS or self.talk_seconds + running >= MAX_TALK_SECONDS
 
     async def become(self, npc: dict | None, artwork_id: str | None, opening: dict | None) -> None:
         """Prend la personnalité d'un PNJ (None : plus de conversation, l'agent se tait)."""
         room = get_job_context().room.name
+        if self.talk_since is not None:
+            self.talk_seconds += time.monotonic() - self.talk_since
+            self.talk_since = None
+        if npc is not None and self.exhausted:
+            # Plafond atteint : le PNJ prend congé avec une phrase fixe, puis ne répond plus.
+            logger.info("[%s] budget de conversation épuisé (%d tours, %.0f s)", room, self.turns, self.talk_seconds)
+            self.npc, self.artwork_id = None, None
+            await self.update_chat_ctx(llm.ChatContext.empty())
+            await self.update_instructions("Tu restes silencieux.")
+            self.session.say(LIMIT_LINE, add_to_chat_ctx=False)
+            return
+        if npc is not None:
+            self.talk_since = time.monotonic()
         self.npc, self.artwork_id = npc, artwork_id
         # Chaque conversation repart d'une mémoire vide : un PNJ ne sait pas ce qu'a dit le précédent.
         await self.update_chat_ctx(llm.ChatContext.empty())
@@ -210,6 +272,10 @@ class NpcAgent(Agent):
     async def on_user_turn_completed(self, turn_ctx: llm.ChatContext, new_message: llm.ChatMessage) -> None:
         if self.npc is None:
             raise StopResponse()  # personne ne parle à un PNJ : silence
+        if self.exhausted:
+            self.session.input.set_audio_enabled(False)
+            await self.become(self.npc, self.artwork_id, None)  # dit la phrase de congé, puis silence
+            raise StopResponse()
 
     async def set_artwork(self, artwork_id: str | None) -> None:
         if self.npc and artwork_id != self.artwork_id:
@@ -319,8 +385,14 @@ async def entrypoint(ctx: JobContext) -> None:
 
     async def on_text(sess: AgentSession, ev: room_io.TextInputEvent) -> None:
         # Message écrit : seulement pendant une conversation avec un PNJ.
-        if agent.npc is not None:
-            await default_text_cb(sess, ev)
+        if agent.npc is None:
+            return
+        if agent.exhausted:
+            # Budget épuisé : le PNJ prend congé au lieu de répondre.
+            sess.input.set_audio_enabled(False)
+            await agent.become(agent.npc, agent.artwork_id, None)
+            return
+        await default_text_cb(sess, ev)
 
     # record=False : on n'envoie pas d'enregistrement des conversations au cloud.
     await session.start(
@@ -331,6 +403,51 @@ async def entrypoint(ctx: JobContext) -> None:
     )
     # Pas de PNJ au départ : micro ignoré (ni transcription, ni réponse, ni coût de STT).
     session.input.set_audio_enabled(False)
+
+    # Mesure de la dépense (STT, LLM, TTS, minutes de session) et rapport au site, qui tient le
+    # budget du jour : s'il répond « épuisé », les PNJ prennent congé.
+    meter = CostMeter()
+
+    def on_metrics(ev) -> None:
+        meter.add(ev.metrics)
+        if ev.metrics.type == "llm_metrics":
+            agent.turns += 1  # chaque réponse du LLM compte, qu'elle vienne de la voix ou de l'écrit
+
+    session.on("metrics_collected", on_metrics)
+
+    async def report_usage() -> None:
+        if not (SITE_URL and os.getenv("MCP_API_KEY")):
+            return
+        try:
+            async with aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(total=8)) as http:
+                async with http.post(
+                    f"{SITE_URL}/api/usage",
+                    json={"room": ctx.room.name, "usd": round(meter.total_usd, 5)},
+                    headers={"Authorization": f"Bearer {os.environ['MCP_API_KEY']}"},
+                ) as res:
+                    if res.status != 200:
+                        logger.warning("rapport de dépense refusé par le site : HTTP %s", res.status)
+                    elif (await res.json()).get("epuise"):
+                        agent.budget_closed = True
+        except Exception as err:  # le site dort ou ne répond pas : on réessaiera
+            logger.warning("rapport de dépense impossible : %s", type(err).__name__)
+
+    async def usage_loop() -> None:
+        last = -1.0
+        while True:
+            await asyncio.sleep(USAGE_REPORT_SECONDS)
+            if agent.npc is not None or meter.usage_usd != last:
+                last = meter.usage_usd
+                await report_usage()
+
+    usage_task = asyncio.ensure_future(usage_loop())
+
+    async def final_report() -> None:
+        usage_task.cancel()
+        await report_usage()
+        logger.info("[%s] dépense estimée de la visite : %.4f $", ctx.room.name, meter.total_usd)
+
+    ctx.add_shutdown_callback(final_report)
 
     lock = asyncio.Lock()
     current = {"talk": -1}
@@ -376,7 +493,7 @@ async def entrypoint(ctx: JobContext) -> None:
             opening = dialogue.get_line(str(attrs.get("npc_line", "")))
             tts.update_options(voice=npc["voice"])
             await agent.become(npc, artwork_id, opening)
-            session.input.set_audio_enabled(True)
+            session.input.set_audio_enabled(agent.npc is not None)  # False si le budget est épuisé
             logger.info("LATENCE changement de PNJ : %.2fs (agent %s)", time.perf_counter() - started, session.agent_state)
 
     def on_attributes(changed: dict, participant: rtc.Participant) -> None:

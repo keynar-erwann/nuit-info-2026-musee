@@ -241,6 +241,25 @@ donne à son assistant IA : c'est la preuve qu'il est d'accord pour que l'IA agi
 Le site et le serveur MCP partagent le même livre d'or (`data/guestbook.json`, bouton « Livre d'or »
 de l'écran d'accueil).
 
+## Budget des voix
+
+Les voix des PNJ sont payantes (transcription, modèle de langage, synthèse vocale, minutes de
+session LiveKit). Le musée mesure sa dépense et se coupe tout seul :
+
+- **Mesure** : l'agent vocal additionne le coût de chaque conversation d'après les compteurs de
+  LiveKit (minutes transcrites, tokens, caractères synthétisés) et les tarifs publics, et l'envoie
+  au site toutes les 15 secondes (`POST /api/usage`, protégé par `MCP_API_KEY`). Le site y ajoute
+  les répliques d'ambiance qu'il synthétise. C'est une estimation, pas la facture.
+- **Budget du jour** : `BUDGET_DAILY_USD` (1,00 $ par défaut). Une fois atteint, le site ne délivre
+  plus d'accès vocal et les PNJ en cours prennent congé en l'expliquant.
+- **Garde-fous par visiteur** : 6 conversations par heure, et par visite 10 minutes de discussion
+  ou 40 réponses (`VOICE_HOURLY_LIMIT_PER_VISITOR`, `AGENT_MAX_TALK_SECONDS`, `AGENT_MAX_TURNS`).
+- **Le visiteur est prévenu** : l'écran d'accueil affiche « Budget voix du jour : x $ utilisés sur
+  y $ », et quand les voix s'arrêtent, le message dit que c'est une question de budget. Le musée
+  reste visitable : répliques écrites, bulles, fiches, serveur MCP.
+- `GET /api/quotas` donne l'état du budget. Les compteurs vivent en mémoire : ils repartent de zéro
+  quand le serveur s'endort. L'offre gratuite de LiveKit (2,50 $ de crédits) reste le plafond dur.
+
 ## Sécurité
 
 - **Authentification des actions** : aucune écriture sans preuve. `signer_livre_or` et

@@ -258,3 +258,6 @@ kbd {
 .connect-client a { color: #b8adff; }
 .connect-client a.btn { color: var(--text); text-decoration: none; display: inline-block; }
 .connect-warning { border-left: 3px solid #ffb86b; background: rgba(255,184,107,.1); padding: 8px 12px; border-radius: 0 8px 8px 0; font-size: .92rem; }
+
+.visit-budget { font-size: .82rem; margin-top: 4px; }
+.visit-budget-out { color: #ffb86b; }

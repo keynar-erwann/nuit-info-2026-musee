@@ -7,13 +7,14 @@ from __future__ import annotations
 
 import asyncio
 import contextlib
+import datetime
 import os
 import re
 import uuid
 from pathlib import Path
 
 from dotenv import load_dotenv
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException, Query, Request
 from pydantic import BaseModel, Field
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
@@ -135,16 +136,24 @@ async def get_npc_tts(npc_id: str, line_id: str):
     if not os.getenv("LIVEKIT_API_KEY"):
         raise HTTPException(503, "Synthèse vocale non configurée (.env)")
     try:
+        if not tts_cache.cache_path(npc, line).exists():
+            actions.take_tts_synthesis(len(line["text"]))  # seule une nouvelle synthèse coûte ; le cache est gratuit
         path = await tts_cache.get_audio(npc, line)
+    except actions.ActionError as err:
+        raise HTTPException(429, str(err)) from err
     except Exception as err:
         raise HTTPException(503, f"Synthèse vocale indisponible ({type(err).__name__})") from err
     return FileResponse(path, media_type="audio/mpeg", headers={"Cache-Control": "public, max-age=3600"})
 
 
 @app.post("/api/token")
-def create_token():
+def create_token(request: Request):
     """Crée un accès LiveKit : une salle privée par visiteur, où l'agent qui fait parler les PNJ
-    vient le rejoindre."""
+    vient le rejoindre. Plafonné (par visiteur et par jour) pour borner le coût des voix."""
+    try:
+        actions.take_voice_session(request.client.host if request.client else "inconnu")
+    except actions.ActionError as err:
+        raise HTTPException(429, str(err)) from err
     url = os.getenv("LIVEKIT_URL")
     key = os.getenv("LIVEKIT_API_KEY")
     secret = os.getenv("LIVEKIT_API_SECRET")
@@ -158,9 +167,32 @@ def create_token():
         .with_identity(visitor)
         .with_name("Visiteur")
         .with_grants(lk_api.VideoGrants(room_join=True, room=room, can_update_own_metadata=True))
+        .with_ttl(datetime.timedelta(minutes=10))  # le jeton ne sert qu'à entrer, tout de suite
         .to_jwt()
     )
     return {"url": url, "token": token, "room": room, "identity": visitor}
+
+
+@app.get("/api/quotas")
+def get_quotas():
+    """Budget voix du jour : dépense estimée, plafond, conversations ouvertes."""
+    return actions.quotas()
+
+
+class UsageReport(BaseModel):
+    room: str = Field(pattern=r"^musee-[a-f0-9]{12}$")
+    usd: float = Field(ge=0, le=50)
+
+
+@app.post("/api/usage")
+def report_usage(report: UsageReport, request: Request):
+    """Appelé par l'agent vocal : dépense cumulée d'une conversation (STT, LLM, TTS, session).
+    Réservé au porteur de la clé MCP_API_KEY. Renvoie l'état du budget : l'agent s'arrête s'il est épuisé."""
+    auth = request.headers.get("authorization", "")
+    if not actions.api_key_valid(auth[7:].strip() if auth.lower().startswith("bearer ") else None):
+        raise HTTPException(401, "Clé invalide")
+    actions.record_spend(f"salle:{report.room}", report.usd)
+    return actions.budget()
 
 
 # --- Visite en direct et livre d'or (partagés avec le serveur MCP, voir actions.py) -----------

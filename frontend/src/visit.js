@@ -42,6 +42,26 @@ export function createVisit({ getArtworkId, teleport, canPrompt, startCard }) {
   startCard.querySelector('.start-actions')?.append(connectButton, bookButton);
   startCard.querySelector('.controls-help')?.after(startCode);
 
+  // Budget voix du jour (les voix des PNJ sont payantes) : affiché pour que le visiteur comprenne
+  // pourquoi elles peuvent s'arrêter.
+  const budgetLine = el('p', { class: 'visit-start visit-budget hidden', role: 'status' });
+  startCode.after(budgetLine);
+  const money = (v) => `${Number(v).toFixed(2).replace('.', ',')} $`;
+  async function refreshBudget() {
+    try {
+      const res = await fetch('/api/quotas');
+      if (!res.ok) return;
+      const { budget } = await res.json();
+      budgetLine.textContent = budget.epuise
+        ? `Budget voix du jour épuisé (${money(budget.budget_usd)}) : les visiteurs ne parlent plus à voix haute jusqu'à demain, mais leurs répliques restent affichées.`
+        : `Budget voix du jour : ${money(budget.depense_usd)} utilisés sur ${money(budget.budget_usd)}. Les voix s'arrêtent quand il est épuisé.`;
+      budgetLine.classList.toggle('visit-budget-out', budget.epuise);
+      budgetLine.classList.remove('hidden');
+    } catch { /* pas de backend */ }
+  }
+  refreshBudget();
+  setInterval(() => { if (!document.hidden) refreshBudget(); }, 60000);
+
   function showCode() {
     badge.replaceChildren('Code IA ', el('b', { text: code }));
     badge.classList.remove('hidden');
