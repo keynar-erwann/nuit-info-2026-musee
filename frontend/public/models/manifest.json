@@ -1,0 +1,71 @@
+{
+  "rocket": {
+    "uid": "96858de4225f42048c88be630697f9cb",
+    "title": "Rocket Ship - Low Poly",
+    "author": "Billy Jackman",
+    "license": "CC Attribution",
+    "url": "https://sketchfab.com/3d-models/96858de4225f42048c88be630697f9cb",
+    "file": "rocket.glb",
+    "rotation": [
+      0,
+      0,
+      45
+    ]
+  },
+  "vaccine": {
+    "uid": "2031ac8e897f46938a8c143ceed01f31",
+    "title": "Syringe",
+    "author": "ASegarraB",
+    "license": "CC Attribution",
+    "url": "https://sketchfab.com/3d-models/2031ac8e897f46938a8c143ceed01f31",
+    "file": "vaccine.glb"
+  },
+  "phone": {
+    "uid": "4ff99cf17b164e7b9790638c5d2ef4ce",
+    "title": "Low Poly Mobile Phone",
+    "author": "kimmy.k",
+    "license": "CC Attribution",
+    "url": "https://sketchfab.com/3d-models/4ff99cf17b164e7b9790638c5d2ef4ce",
+    "file": "phone.glb"
+  },
+  "chip": {
+    "uid": "bb6c361826de461e8cd83645dac36e9e",
+    "title": "Low Poly- Raspberry Pi",
+    "author": "t800101",
+    "license": "CC Attribution",
+    "url": "https://sketchfab.com/3d-models/bb6c361826de461e8cd83645dac36e9e",
+    "file": "chip.glb"
+  },
+  "turbine": {
+    "uid": "f6e2e03df1c74347afad54ce0b34b8d0",
+    "title": "Wind Turbine",
+    "author": "iedalton",
+    "license": "CC Attribution",
+    "url": "https://sketchfab.com/3d-models/f6e2e03df1c74347afad54ce0b34b8d0",
+    "file": "turbine.glb"
+  },
+  "telescope": {
+    "uid": "4d9478e1b2b34d7a90c04d74b3e859c9",
+    "title": "James Webb Space Telescope",
+    "author": "andre9lli",
+    "license": "CC Attribution",
+    "url": "https://sketchfab.com/3d-models/4d9478e1b2b34d7a90c04d74b3e859c9",
+    "file": "telescope.glb"
+  },
+  "heart": {
+    "uid": "5256d484c0774fd3bd614707b71bc74f",
+    "title": "Lowpoly Heart",
+    "author": "alnmathew",
+    "license": "CC Attribution",
+    "url": "https://sketchfab.com/3d-models/5256d484c0774fd3bd614707b71bc74f",
+    "file": "heart.glb"
+  },
+  "helmet": {
+    "uid": "c03894b2a2364c8b9ec31153ca19fea5",
+    "title": "Space Helmet",
+    "author": "selefthe",
+    "license": "CC Attribution",
+    "url": "https://sketchfab.com/3d-models/c03894b2a2364c8b9ec31153ca19fea5",
+    "file": "helmet.glb"
+  }
+}

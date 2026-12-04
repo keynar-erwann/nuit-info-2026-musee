@@ -1,0 +1,17 @@
+{
+  "height": 1.75,
+  "bodies": [
+    { "id": "nanzy", "file": "nanzy.glb" },
+    { "id": "gramps", "file": "gramps.glb" },
+    { "id": "granny", "file": "granny.glb" },
+    { "id": "mob", "file": "mob.glb" },
+    { "id": "johndoe", "file": "johndoe.glb" }
+  ],
+  "assign": { "lea": "nanzy", "gerard": "gramps", "ines": "granny", "kevin": "mob", "maxime": "johndoe" },
+  "clips": {
+    "idle": { "files": ["anims/idle.fbx", "anims.glb#idle"], "inPlace": false },
+    "walk": { "files": ["anims/walk.fbx", "anims.glb#walk"], "inPlace": true },
+    "sit":  { "files": ["anims/sit.fbx",  "anims.glb#sit"],  "inPlace": false, "centerHips": true },
+    "talk": { "files": ["anims/talk.fbx", "anims.glb#talk"], "inPlace": false }
+  }
+}

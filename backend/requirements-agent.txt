@@ -1,0 +1,6 @@
+# Dépendances de l'agent vocal des PNJ seul (image LiveKit Cloud) : versions testées en local.
+livekit-agents[mcp]==1.9.1
+fastmcp==4.2.6
+mcp==2.3.0
+jsonschema==4.26.0
+python-dotenv==1.2.4

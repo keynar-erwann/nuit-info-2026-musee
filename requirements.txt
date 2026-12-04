@@ -1,0 +1,7 @@
+# Copie de backend/requirements-agent.txt : `lk agent create/deploy` y cherche livekit-agents pour
+# reconnaître le projet. L'image elle-même est décrite par ./Dockerfile.
+livekit-agents[mcp]==1.9.1
+fastmcp==4.2.6
+mcp==2.3.0
+jsonschema==4.26.0
+python-dotenv==1.2.4

@@ -1,0 +1,22 @@
+# Liste blanche partagée par les deux images (Dockerfile : agent vocal ; Dockerfile.web : site + MCP).
+# Jamais de .env, de venv ni de node_modules dans une image.
+*
+!Dockerfile
+!Dockerfile.web
+!requirements.txt
+!data/museum.json
+!data/npcs.json
+!data/dialogues.json
+!backend/agent.py
+!backend/app.py
+!backend/museum.py
+!backend/mcp_server.py
+!backend/mcp_app.html
+!backend/actions.py
+!backend/dialogue.py
+!backend/tts_cache.py
+!backend/requirements-agent.txt
+!backend/requirements-web.txt
+!frontend/
+frontend/node_modules
+frontend/dist

@@ -1,0 +1,50 @@
+{
+  "_doc": "Visiteurs du musée (PNJ). personality : vecteur 0..1 qui pondère le choix des répliques (data/dialogues.json) et le ton de l'IA. interests : salles préférées (poids 0..1). voice : voix Gradium (LiveKit Inference), testée en français.",
+  "npcs": [
+    {
+      "id": "lea",
+      "name": "Léa",
+      "role": "étudiante en biologie, vingt ans, curieuse de tout",
+      "tint": "#e8615a",
+      "voice": "p1fSBpcmVWngBqVd",
+      "personality": { "enthousiasme": 0.95, "scepticisme": 0.15, "humour": 0.45, "technicite": 0.5, "poesie": 0.3 },
+      "interests": { "sante": 1.0, "climat": 0.6, "espace": 0.4, "numerique": 0.3, "hall": 0.2 }
+    },
+    {
+      "id": "gerard",
+      "name": "Gérard",
+      "role": "ingénieur retraité de l'aéronautique, soixante-huit ans, qui a tout vu et doute de tout",
+      "tint": "#5b7fa6",
+      "voice": "F7Iib4MAyHIRed0x",
+      "personality": { "enthousiasme": 0.2, "scepticisme": 0.95, "humour": 0.3, "technicite": 0.85, "poesie": 0.05 },
+      "interests": { "espace": 1.0, "climat": 0.7, "numerique": 0.4, "sante": 0.2, "hall": 0.1 }
+    },
+    {
+      "id": "ines",
+      "name": "Inès",
+      "role": "poétesse et professeure de lettres, quarante-cinq ans, rêveuse",
+      "tint": "#9b6bc7",
+      "voice": "0fvH6XAKvA748v2v",
+      "personality": { "enthousiasme": 0.5, "scepticisme": 0.15, "humour": 0.2, "technicite": 0.1, "poesie": 1.0 },
+      "interests": { "climat": 0.9, "espace": 0.8, "hall": 0.6, "sante": 0.5, "numerique": 0.2 }
+    },
+    {
+      "id": "kevin",
+      "name": "Kévin",
+      "role": "lycéen de seize ans, fan de jeux vidéo, venu avec sa classe, blagueur",
+      "tint": "#f2b134",
+      "voice": "L6OaiBybqikfCBk0",
+      "personality": { "enthousiasme": 0.6, "scepticisme": 0.3, "humour": 1.0, "technicite": 0.35, "poesie": 0.1 },
+      "interests": { "numerique": 1.0, "espace": 0.8, "hall": 0.5, "climat": 0.2, "sante": 0.2 }
+    },
+    {
+      "id": "maxime",
+      "name": "Maxime",
+      "role": "touriste québécois de trente-cinq ans, guide de canot, amoureux de la nature",
+      "tint": "#3fa66b",
+      "voice": "s0PhgjzOTRD5wo5L",
+      "personality": { "enthousiasme": 0.8, "scepticisme": 0.35, "humour": 0.65, "technicite": 0.3, "poesie": 0.55 },
+      "interests": { "climat": 1.0, "espace": 0.5, "sante": 0.4, "hall": 0.3, "numerique": 0.3 }
+    }
+  ]
+}

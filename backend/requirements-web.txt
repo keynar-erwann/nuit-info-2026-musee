@@ -1,0 +1,9 @@
+# Dépendances du serveur web hébergé (site + API + serveur MCP) : versions testées en local.
+fastapi==0.165.1
+uvicorn[standard]==0.55.0
+fastmcp==4.2.6
+mcp==2.3.0
+python-dotenv==1.2.4
+livekit-api==2.0.1
+# Voix d'ambiance des PNJ (/api/tts) : synthèse via LiveKit Inference.
+livekit-agents==1.9.1

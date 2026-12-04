@@ -1,0 +1,76 @@
+<!doctype html><html><body>
+<script type="importmap">{"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { ColladaLoader } from 'three/addons/loaders/ColladaLoader.js';
+import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js';
+const K='/x/katcho/Free_Character/', C='/x/katcho/CharacterSet/';
+const bodies=[
+ ['gramps',C+'Gramps/Gramps.dae',C+'Gramps/gramps.png'],
+ ['granny',C+'Granny/Granny.dae',C+'Granny/granny.png'],
+ ['nanzy',K+'Popcorn/Nanzy.dae',K+'Popcorn/Nanzy_x256_i86.png'],
+ ['johndoe',K+'Hehe/JohnDoe.dae',K+'Hehe/paintSkin.png'],
+ ['mob',K+'Hehe/mob01.dae',K+'Hehe/mob01_x128.png'],
+];
+const out={}, log={}; window.out=out; window.info=log;
+const b64=(buf)=>{ let s=''; const u=new Uint8Array(buf); for(let i=0;i<u.length;i+=0x8000) s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000)); return btoa(s); };
+const exportGlb=(obj,animations=[])=>new Promise((res,rej)=>new GLTFExporter().parse(obj,res,rej,{binary:true,animations,onlyVisible:false}));
+const wp=(o)=>o.getWorldPosition(new THREE.Vector3());
+function chain(b){ const c=[b]; while(c.at(-1).children.filter(x=>x.isBone).length===1) c.push(c.at(-1).children.find(x=>x.isBone)); return c; }
+function lowest(b){ let y=Infinity; b.traverse(n=>{ y=Math.min(y,wp(n).y); }); return y; }
+function maxAbsX(b){ let x=0; b.traverse(n=>{ x=Math.max(x,Math.abs(wp(n).x)); }); return x; }
+function nameRig(root, L){
+  const bones=[]; root.traverse(n=>{ if(n.isBone) bones.push(n); });
+  const kids=(b)=>b.children.filter(x=>x.isBone);
+  const hips=bones.find(b=>!b.parent.isBone && kids(b).length>=3);
+  const hy=wp(hips).y;
+  const hk=kids(hips); const legs=hk.filter(k=>lowest(k)<hy*0.5); const spine0=hk.find(k=>!legs.includes(k));
+  const names=new Map([[hips,'Hips']]);
+  const side=(b)=>{ let x=0; b.traverse(n=>{ const v=wp(n).x; if(Math.abs(v)>Math.abs(x)) x=v; }); return x>0?'Left':'Right'; };
+  for(const l of legs){ const c=chain(l), s=side(l); ['UpLeg','Leg','Foot','ToeBase'].forEach((n,i)=>{ if(c[i]) names.set(c[i],s+n); }); }
+  let chest=spine0; while(kids(chest).length<3 && kids(chest).length>0) chest=kids(chest)[0];
+  names.set(spine0,'Spine'); if(chest!==spine0) names.set(chest,'Spine2');
+  const ck=kids(chest).sort((a,b)=>maxAbsX(b)-maxAbsX(a)); const arms=ck.slice(0,2), neck=ck[2];
+  for(const a of arms){ const c=chain(a), s=side(a); const n=c.length>=4?['Shoulder','Arm','ForeArm','Hand']:['Arm','ForeArm','Hand']; n.forEach((nm,i)=>{ if(c[i]) names.set(c[i],s+nm); }); }
+  if(neck){ const c=chain(neck); if(c.length>1){ names.set(c[0],'Neck'); names.set(c[1],'Head'); } else names.set(c[0],'Head'); }
+  let k=0; for(const b of bones) b.name=names.get(b)||('extra'+(k++));
+  L.rig=bones.map(b=>b.name+'<'+(b.parent.isBone?b.parent.name:'-')).join(' ');
+  return names;
+}
+async function resized(url, max){ const img=await new THREE.ImageLoader().loadAsync(url); const s=Math.min(1,max/Math.max(img.width,img.height));
+  const c=document.createElement('canvas'); c.width=Math.round(img.width*s); c.height=Math.round(img.height*s); const g=c.getContext('2d'); g.imageSmoothingEnabled=false; g.drawImage(img,0,0,c.width,c.height);
+  const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; t.magFilter=THREE.NearestFilter; t.minFilter=THREE.NearestFilter; t.generateMipmaps=false; t.flipY=true; return t; }
+for(const [name,url,tex] of bodies){ const L=log[name]={};
+  try{
+    const c=await new ColladaLoader().loadAsync(url); const scene=c.scene; scene.updateMatrixWorld(true);
+    const t=await resized(tex,256); L.tex=t.image.width+'x'+t.image.height;
+    const drop=[]; let tris=0;
+    scene.traverse(n=>{ if(n.isMesh){ if(!n.isSkinnedMesh||/dummy|cane|cap$/i.test(n.name)) drop.push(n); } else if(n.isLight||n.isCamera) drop.push(n); });
+    drop.forEach(n=>n.removeFromParent()); L.dropped=drop.map(n=>n.name);
+    scene.traverse(n=>{ if(n.isSkinnedMesh){ n.material=new THREE.MeshStandardMaterial({map:t,roughness:1,metalness:0}); n.material.name=name; const g=n.geometry; tris+=(g.index?g.index.count:g.attributes.position.count)/3; for(const a of Object.keys(g.attributes)) if(!['position','normal','uv','skinIndex','skinWeight'].includes(a)) g.deleteAttribute(a); } });
+    L.tris=tris; nameRig(scene,L);
+    // retire les os IK / annexes sans poids (feuilles hors hiérarchie du bassin)
+    scene.name=name; scene.animations=[];
+    const buf=await exportGlb(scene); out[name+'.glb']=b64(buf); L.bytes=buf.byteLength;
+  }catch(e){ L.error=String(e.stack||e); }
+}
+// Animations : Universal Animation Library (Quaternius, CC0)
+try{ const L=log.anims={};
+  const g=await new GLTFLoader().loadAsync('/x/ual/UAL1.glb');
+  const MAP={pelvis:'Hips',spine_01:'Spine',spine_02:'Spine1',spine_03:'Spine2',neck_01:'Neck',Head:'Head'};
+  for(const [s,S] of [['l','Left'],['r','Right']]) Object.assign(MAP,{['clavicle_'+s]:S+'Shoulder',['upperarm_'+s]:S+'Arm',['lowerarm_'+s]:S+'ForeArm',['hand_'+s]:S+'Hand',['thigh_'+s]:S+'UpLeg',['calf_'+s]:S+'Leg',['foot_'+s]:S+'Foot',['ball_'+s]:S+'ToeBase'});
+  const drop=[]; g.scene.traverse(n=>{ if(n.isMesh) drop.push(n); else if(n.isBone && !MAP[n.name] && n.name!=='root') drop.push(n); });
+  drop.forEach(n=>n.removeFromParent());
+  L.bones=[]; g.scene.traverse(n=>{ if(MAP[n.name]){ n.name=MAP[n.name]; L.bones.push(n.name);} });
+  const want={idle:'Idle_Loop',walk:'Walk_Loop',sit:'Sitting_Idle_Loop',talk:'Idle_Talking_Loop'};
+  const clips=[]; L.clips={};
+  for(const [k,src] of Object.entries(want)){ const clip=g.animations.find(a=>a.name===src); if(!clip){ L.clips[k]='MISSING'; continue; }
+    const tracks=[]; for(const tr of clip.tracks){ const i=tr.name.lastIndexOf('.'); const bone=tr.name.slice(0,i), prop=tr.name.slice(i+1); const nn=MAP[bone]; if(!nn) continue;
+      if(prop==='quaternion'||(prop==='position'&&nn==='Hips')){ const t2=tr.clone(); t2.name=nn+'.'+prop; tracks.push(t2); } }
+    clips.push(new THREE.AnimationClip(k,clip.duration,tracks)); L.clips[k]={src,duration:+clip.duration.toFixed(2),tracks:tracks.length,keys:tracks[0]?.times.length}; }
+  L.all=g.animations.map(a=>a.name).join(',');
+  const buf=await exportGlb(g.scene,clips); out['anims.glb']=b64(buf); L.bytes=buf.byteLength;
+}catch(e){ log.anims={error:String(e.stack||e)}; }
+window.done=true;
+</script></body></html>

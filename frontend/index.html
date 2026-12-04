@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Musée des réussites de l'Humanité, 2006 → 2046 : un musée virtuel en 3D peuplé de visiteurs IA avec qui discuter." />
+    <title>Musée des réussites de l'Humanité — 2006 → 2046</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#a11y-view" id="skip-link">Aller à la vue accessible</a>
+
+    <canvas id="scene" aria-hidden="true"></canvas>
+
+    <!-- Viseur -->
+    <div id="crosshair" aria-hidden="true"></div>
+
+    <!-- Écran d'accueil / pause -->
+    <section id="start-screen" class="overlay" aria-labelledby="start-title">
+      <div class="start-card">
+        <p class="eyebrow">Nuit de l'Info 2026 · 20<sup>e</sup> édition</p>
+        <h1 id="start-title">Musée des réussites de l'Humanité</h1>
+        <p class="tagline" id="start-tagline">2006 → 2046</p>
+        <p id="start-intro"></p>
+        <div class="start-actions">
+          <button id="btn-enter" class="btn btn-primary" type="button">Entrer dans le musée 3D</button>
+          <button id="btn-a11y" class="btn" type="button">Vue accessible (sans 3D)</button>
+        </div>
+        <ul class="controls-help" aria-label="Commandes">
+          <li><kbd>Z</kbd><kbd>Q</kbd><kbd>S</kbd><kbd>D</kbd> / <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / flèches : se déplacer</li>
+          <li><kbd>Souris</kbd> : regarder · <kbd>Maj</kbd> : courir · <kbd>Ctrl</kbd> : libérer la souris</li>
+          <li><kbd>E</kbd> ou <kbd>clic</kbd> : fiche de l'œuvre visée, ou parler au visiteur visé</li>
+          <li>En conversation : <kbd>M</kbd> micro · <kbd>T</kbd> écrire · <kbd>Espace</kbd> passer · <kbd>Échap</kbd> au revoir</li>
+          <li><kbd>P</kbd> : bruits de pas · <kbd>V</kbd> : voix des visiteurs · <kbd>Échap</kbd> : pause</li>
+        </ul>
+        <p id="loading" role="status">Chargement des collections…</p>
+      </div>
+    </section>
+
+    <!-- Cartel affiché quand on vise une œuvre -->
+    <div id="label" class="label hidden"></div>
+
+    <!-- Indication souris libérée -->
+    <div id="free-hint" class="toast hidden" role="status">
+      Souris libre · marchez au clavier · <kbd>Ctrl</kbd> ou clic sur le musée pour reprendre la vue
+    </div>
+
+    <!-- Message bref (ex. voix des visiteurs coupées) -->
+    <div id="notice" class="toast hidden" role="status"></div>
+
+    <!-- Fiche détaillée -->
+    <section id="detail" class="panel hidden" role="dialog" aria-modal="true" aria-labelledby="detail-title">
+      <button class="close" id="detail-close" type="button" aria-label="Fermer la fiche">×</button>
+      <div id="detail-body"></div>
+      <div class="panel-actions">
+        <button id="detail-resume" class="btn" type="button">Reprendre la visite</button>
+      </div>
+    </section>
+
+    <!-- Invite « parler à » quand on vise un visiteur -->
+    <div id="npc-prompt" class="npc-prompt hidden" aria-live="polite"></div>
+
+    <!-- Bulles de parole des visiteurs (projetées à l'écran) -->
+    <div id="npc-bubbles" class="npc-bubbles"></div>
+
+    <!-- Boîte de dialogue avec un visiteur -->
+    <section id="dialogue" class="dialogue hidden" role="dialog" aria-label="Conversation avec un visiteur"></section>
+
+    <!-- Vue accessible 2D -->
+    <main id="a11y-view" class="a11y-view hidden" tabindex="-1" aria-labelledby="a11y-title"></main>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

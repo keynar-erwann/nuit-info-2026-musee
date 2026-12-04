@@ -1,0 +1,2231 @@
+{
+ "_doc": "Répliques des PNJ, indépendantes des PNJ : clé = ce qui est présenté (œuvre, sinon salle, sinon global). kind=comment : remarque sur une œuvre/salle ; kind=reply : réaction générique dans une conversation. traits (0..1) : enthousiasme, scepticisme, humour, technicite, poesie ; le choix pondère par la personnalité du PNJ.",
+ "lines": [
+  {
+   "id": "nuit-info-2007-1",
+   "kind": "comment",
+   "artwork": "nuit-info-2007",
+   "room": null,
+   "text": "Une nuit entière à coder en équipe, du coucher au lever du soleil : ça me donne envie de m'inscrire !",
+   "traits": {
+    "enthousiasme": 0.95,
+    "scepticisme": 0.05,
+    "humour": 0.3,
+    "technicite": 0.25,
+    "poesie": 0.3
+   }
+  },
+  {
+   "id": "nuit-info-2007-2",
+   "kind": "comment",
+   "artwork": "nuit-info-2007",
+   "room": null,
+   "text": "Coder toute une nuit, c'est héroïque… mais je me demande combien de bugs naissent vers quatre heures du matin.",
+   "traits": {
+    "enthousiasme": 0.15,
+    "scepticisme": 0.95,
+    "humour": 0.3,
+    "technicite": 0.5,
+    "poesie": 0.05
+   }
+  },
+  {
+   "id": "nuit-info-2007-3",
+   "kind": "comment",
+   "artwork": "nuit-info-2007",
+   "room": null,
+   "text": "Le vrai moteur de cette nuit, ce n'est pas le code. C'est la pizza de trois heures du matin.",
+   "traits": {
+    "enthousiasme": 0.55,
+    "scepticisme": 0.3,
+    "humour": 0.95,
+    "technicite": 0.15,
+    "poesie": 0.15
+   }
+  },
+  {
+   "id": "nuit-info-2007-4",
+   "kind": "comment",
+   "artwork": "nuit-info-2007",
+   "room": null,
+   "text": "Un sujet national, des défis de partenaires et quelques heures pour livrer : c'est un vrai sprint agile en accéléré.",
+   "traits": {
+    "enthousiasme": 0.35,
+    "scepticisme": 0.4,
+    "humour": 0.05,
+    "technicite": 0.95,
+    "poesie": 0.05
+   }
+  },
+  {
+   "id": "nuit-info-2007-5",
+   "kind": "comment",
+   "artwork": "nuit-info-2007",
+   "room": null,
+   "text": "Des milliers d'écrans allumés en même temps dans la nuit, comme une constellation d'étudiants.",
+   "traits": {
+    "enthousiasme": 0.45,
+    "scepticisme": 0.05,
+    "humour": 0.1,
+    "technicite": 0.1,
+    "poesie": 0.95
+   }
+  },
+  {
+   "id": "machine-prompt-1",
+   "kind": "comment",
+   "artwork": "machine-prompt",
+   "room": null,
+   "text": "Une machine qui renvoie des gens vingt ans en arrière avec un simple prompt ! J'en veux une pour réviser mes examens.",
+   "traits": {
+    "enthousiasme": 0.95,
+    "scepticisme": 0.05,
+    "humour": 0.3,
+    "technicite": 0.25,
+    "poesie": 0.3
+   }
+  },
+  {
+   "id": "machine-prompt-2",
+   "kind": "comment",
+   "artwork": "machine-prompt",
+   "room": null,
+   "text": "Une machine à remonter le temps dont personne ne connaît le fonctionnement ? Ça sent la légende de fin de soirée.",
+   "traits": {
+    "enthousiasme": 0.15,
+    "scepticisme": 0.95,
+    "humour": 0.3,
+    "technicite": 0.5,
+    "poesie": 0.05
+   }
+  },
+  {
+   "id": "machine-prompt-3",
+   "kind": "comment",
+   "artwork": "machine-prompt",
+   "room": null,
+   "text": "J'ai tapé « lol » dedans tout à l'heure. Rien. Il faut sûrement dire s'il te plaît.",
+   "traits": {
+    "enthousiasme": 0.55,
+    "scepticisme": 0.3,
+    "humour": 0.95,
+    "technicite": 0.15,
+    "poesie": 0.15
+   }
+  },
+  {
+   "id": "machine-prompt-4",
+   "kind": "comment",
+   "artwork": "machine-prompt",
+   "room": null,
+   "text": "Le cartel dit qu'aucun ingénieur ne sait comment elle marche. Pas de schéma, pas de code source… frustrant.",
+   "traits": {
+    "enthousiasme": 0.35,
+    "scepticisme": 0.4,
+    "humour": 0.05,
+    "technicite": 0.95,
+    "poesie": 0.05
+   }
+  },
+  {
+   "id": "machine-prompt-5",
+   "kind": "comment",
+   "artwork": "machine-prompt",
+   "room": null,
+   "text": "Des souvenirs du futur qui s'effacent peu à peu : ce musée est une course contre l'oubli.",
+   "traits": {
+    "enthousiasme": 0.45,
+    "scepticisme": 0.05,
+    "humour": 0.1,
+    "technicite": 0.1,
+    "poesie": 0.95
+   }
+  },
+  {
+   "id": "vaccin-arnm-1",
+   "kind": "comment",
+   "artwork": "vaccin-arnm",
+   "room": null,
+   "text": "L'ARN messager, c'est des décennies de recherche de Katalin Karikó récompensées d'un coup. Quelle revanche !",
+   "traits": {
+    "enthousiasme": 0.95,
+    "scepticisme": 0.05,
+    "humour": 0.3,
+    "technicite": 0.25,
+    "poesie": 0.3
+   }
+  },
+  {
+   "id": "vaccin-arnm-2",
+   "kind": "comment",
+   "artwork": "vaccin-arnm",
+   "room": null,
+   "text": "Ça a été développé très vite, oui, mais sur des bases étudiées depuis les années quatre-vingt-dix. Rien de magique.",
+   "traits": {
+    "enthousiasme": 0.15,
+    "scepticisme": 0.95,
+    "humour": 0.3,
+    "technicite": 0.5,
+    "poesie": 0.05
+   }
+  },
+  {
+   "id": "vaccin-arnm-3",
+   "kind": "comment",
+   "artwork": "vaccin-arnm",
+   "room": null,
+   "text": "En gros, on envoie une recette à nos cellules et elles cuisinent la protéine elles-mêmes. Des cellules cheffes étoilées.",
+   "traits": {
+    "enthousiasme": 0.55,
+    "scepticisme": 0.3,
+    "humour": 0.95,
+    "technicite": 0.15,
+    "poesie": 0.15
+   }
+  },
+  {
+   "id": "vaccin-arnm-4",
+   "kind": "comment",
+   "artwork": "vaccin-arnm",
+   "room": null,
+   "text": "L'astuce clé : modifier un nucléoside de l'ARN pour qu'il n'alerte pas le système immunitaire. Nobel en deux mille vingt-trois.",
+   "traits": {
+    "enthousiasme": 0.35,
+    "scepticisme": 0.4,
+    "humour": 0.05,
+    "technicite": 0.95,
+    "poesie": 0.05
+   }
+  },
+  {
+   "id": "vaccin-arnm-5",
+   "kind": "comment",
+   "artwork": "vaccin-arnm",
+   "room": null,
+   "text": "Un simple message, fragile, qui apprend au corps à se défendre. La médecine écrit des lettres aux cellules.",
+   "traits": {
+    "enthousiasme": 0.45,
+    "scepticisme": 0.05,
+    "humour": 0.1,
+    "technicite": 0.1,
+    "poesie": 0.95
+   }
+  },
+  {
+   "id": "crispr-1",
+   "kind": "comment",
+   "artwork": "crispr",
+   "room": null,
+   "text": "Couper l'ADN avec précision, comme un traitement de texte pour le vivant ! C'est vertigineux.",
+   "traits": {
+    "enthousiasme": 0.95,
+    "scepticisme": 0.05,
+    "humour": 0.3,
+    "technicite": 0.25,
+    "poesie": 0.3
+   }
+  },
+  {
+   "id": "crispr-2",
+   "kind": "comment",
+   "artwork": "crispr",
+   "room": null,
+   "text": "Modifier l'ADN, d'accord, mais qui décide de ce qu'on a le droit de corriger ? Le débat éthique n'est pas fini.",
+   "traits": {
+    "enthousiasme": 0.15,
+    "scepticisme": 0.95,
+    "humour": 0.3,
+    "technicite": 0.5,
+    "poesie": 0.05
+   }
+  },
+  {
+   "id": "crispr-3",
+   "kind": "comment",
+   "artwork": "crispr",
+   "room": null,
+   "text": "Des ciseaux génétiques… J'espère qu'il y a une fonction annuler, comme sur mon ordinateur.",
+   "traits": {
+    "enthousiasme": 0.55,
+    "scepticisme": 0.3,
+    "humour": 0.95,
+    "technicite": 0.15,
+    "poesie": 0.15
+   }
+  },
+  {
+   "id": "crispr-4",
+   "kind": "comment",
+   "artwork": "crispr",
+   "room": null,
+   "text": "Cas9 est guidée par un petit ARN vers la séquence cible, puis elle coupe les deux brins. Charpentier et Doudna, Nobel deux mille vingt.",
+   "traits": {
+    "enthousiasme": 0.35,
+    "scepticisme": 0.4,
+    "humour": 0.05,
+    "technicite": 0.95,
+    "poesie": 0.05
+   }
+  },
+  {
+   "id": "crispr-5",
+   "kind": "comment",
+   "artwork": "crispr",
+   "room": null,
+   "text": "Lire le livre de la vie, puis oser en corriger une lettre. Il faut une main très douce pour ça.",
+   "traits": {
+    "enthousiasme": 0.45,
+    "scepticisme": 0.05,
+    "humour": 0.1,
+    "technicite": 0.1,
+    "poesie": 0.95
+   }
+  },
+  {
+   "id": "alphafold-1",
+   "kind": "comment",
+   "artwork": "alphafold",
+   "room": null,
+   "text": "Prédire la forme d'une protéine en quelques minutes au lieu de plusieurs années de labo, c'est une révolution !",
+   "traits": {
+    "enthousiasme": 0.95,
+    "scepticisme": 0.05,
+    "humour": 0.3,
+    "technicite": 0.25,
+    "poesie": 0.3
+   }
+  },
+  {
+   "id": "alphafold-2",
+   "kind": "comment",
+   "artwork": "alphafold",
+   "room": null,
+   "text": "Impressionnant, mais une prédiction reste une prédiction : il faut toujours vérifier en laboratoire.",
+   "traits": {
+    "enthousiasme": 0.15,
+    "scepticisme": 0.95,
+    "humour": 0.3,
+    "technicite": 0.5,
+    "poesie": 0.05
+   }
+  },
+  {
+   "id": "alphafold-3",
+   "kind": "comment",
+   "artwork": "alphafold",
+   "room": null,
+   "text": "Une IA qui fait de l'origami moléculaire mieux que nous. Moi, je n'arrive même pas à plier une carte routière.",
+   "traits": {
+    "enthousiasme": 0.55,
+    "scepticisme": 0.3,
+    "humour": 0.95,
+    "technicite": 0.15,
+    "poesie": 0.15
+   }
+  },
+  {
+   "id": "alphafold-4",
+   "kind": "comment",
+   "artwork": "alphafold",
+   "room": null,
+   "text": "AlphaFold deux a dominé la compétition CASP en deux mille vingt, puis prédit la structure de centaines de millions de protéines.",
+   "traits": {
+    "enthousiasme": 0.35,
+    "scepticisme": 0.4,
+    "humour": 0.05,
+    "technicite": 0.95,
+    "poesie": 0.05
+   }
+  },
+  {
+   "id": "alphafold-5",
+   "kind": "comment",
+   "artwork": "alphafold",
+   "room": null,
+   "text": "Chaque protéine se replie comme une fleur qui s'ouvre. Cette IA a appris à deviner la forme de la fleur.",
+   "traits": {
+    "enthousiasme": 0.45,
+    "scepticisme": 0.05,
+    "humour": 0.1,
+    "technicite": 0.1,
+    "poesie": 0.95
+   }
+  },
+  {
+   "id": "vaccin-grippe-universel-1",
+   "kind": "comment",
+   "artwork": "vaccin-grippe-universel",
+   "room": null,
+   "text": "Une seule piqûre pour dix ans de protection contre toutes les grippes ! Le cartel dit deux mille trente-quatre, vivement.",
+   "traits": {
+    "enthousiasme": 0.95,
+    "scepticisme": 0.05,
+    "humour": 0.3,
+    "technicite": 0.25,
+    "poesie": 0.3
+   }
+  },
+  {
+   "id": "vaccin-grippe-universel-2",
+   "kind": "comment",
+   "artwork": "vaccin-grippe-universel",
+   "room": null,
+   "text": "Un vaccin universel, ça fait des années qu'on l'annonce. Je croirai à ce souvenir du futur quand je le verrai.",
+   "traits": {
+    "enthousiasme": 0.15,
+    "scepticisme": 0.95,
+    "humour": 0.3,
+    "technicite": 0.5,
+    "poesie": 0.05
+   }
+  },
+  {
+   "id": "vaccin-grippe-universel-3",
+   "kind": "comment",
+   "artwork": "vaccin-grippe-universel",
+   "room": null,
+   "text": "Fini le rappel annuel ! Les mouchoirs en papier vont devoir se trouver un autre métier.",
+   "traits": {
+    "enthousiasme": 0.55,
+    "scepticisme": 0.3,
+    "humour": 0.95,
+    "technicite": 0.15,
+    "poesie": 0.15
+   }
+  },
+  {
+   "id": "vaccin-grippe-universel-4",
+   "kind": "comment",
+   "artwork": "vaccin-grippe-universel",
+   "room": null,
+   "text": "L'idée : viser les parties du virus qui ne mutent jamais, au lieu de la protéine de surface qui change chaque hiver.",
+   "traits": {
+    "enthousiasme": 0.35,
+    "scepticisme": 0.4,
+    "humour": 0.05,
+    "technicite": 0.95,
+    "poesie": 0.05
+   }
+  },
+  {
+   "id": "vaccin-grippe-universel-5",
+   "kind": "comment",
+   "artwork": "vaccin-grippe-universel",
+   "room": null,
+   "text": "Développé en science ouverte et sans brevet : un cadeau fait au monde entier.",
+   "traits": {
+    "enthousiasme": 0.45,
+    "scepticisme": 0.05,
+    "humour": 0.1,
+    "technicite": 0.1,
+    "poesie": 0.95
+   }
+  },
+  {
+   "id": "organes-bio-imprimes-1",
+   "kind": "comment",
+   "artwork": "organes-bio-imprimes",
+   "room": null,
+   "text": "Imprimer un rein avec ses propres cellules, plus jamais de liste d'attente ! Ça, c'est un futur qui fait rêver.",
+   "traits": {
+    "enthousiasme": 0.95,
+    "scepticisme": 0.05,
+    "humour": 0.3,
+    "technicite": 0.25,
+    "poesie": 0.3
+   }
+  },
+  {
+   "id": "organes-bio-imprimes-2",
+   "kind": "comment",
+   "artwork": "organes-bio-imprimes",
+   "room": null,
+   "text": "Imprimer un tissu, on sait déjà un peu faire. Un cœur entier qui bat, c'est une autre paire de manches.",
+   "traits": {
+    "enthousiasme": 0.15,
+    "scepticisme": 0.95,
+    "humour": 0.3,
+    "technicite": 0.5,
+    "poesie": 0.05
+   }
+  },
+  {
+   "id": "organes-bio-imprimes-3",
+   "kind": "comment",
+   "artwork": "organes-bio-imprimes",
+   "room": null,
+   "text": "Imprimante biologique… J'espère qu'elle ne tombe pas en panne de cartouche au milieu d'un cœur.",
+   "traits": {
+    "enthousiasme": 0.55,
+    "scepticisme": 0.3,
+    "humour": 0.95,
+    "technicite": 0.15,
+    "poesie": 0.15
+   }
+  },
+  {
+   "id": "organes-bio-imprimes-4",
+   "kind": "comment",
+   "artwork": "organes-bio-imprimes",
+   "room": null,
+   "text": "Le principe : déposer des cellules vivantes couche par couche, avec des vaisseaux sanguins pour nourrir l'organe.",
+   "traits": {
+    "enthousiasme": 0.35,
+    "scepticisme": 0.4,
+    "humour": 0.05,
+    "technicite": 0.95,
+    "poesie": 0.05
+   }
+  },
+  {
+   "id": "organes-bio-imprimes-5",
+   "kind": "comment",
+   "artwork": "organes-bio-imprimes",
+   "room": null,
+   "text": "Un cœur fabriqué à partir de soi-même. On se répare avec sa propre matière, comme un arbre qui cicatrise.",
+   "traits": {
+    "enthousiasme": 0.45,
+    "scepticisme": 0.05,
+    "humour": 0.1,
+    "technicite": 0.1,
+    "poesie": 0.95
+   }
+  },
+  {
+   "id": "accord-paris-1",
+   "kind": "comment",
+   "artwork": "accord-paris",
+   "room": null,
+   "text": "Cent quatre-vingt-quinze pays qui tombent d'accord sur quelque chose, c'est déjà un petit miracle !",
+   "traits": {
+    "enthousiasme": 0.95,
+    "scepticisme": 0.05,
+    "humour": 0.3,
+    "technicite": 0.25,
+    "poesie": 0.3
+   }
+  },
+  {
+   "id": "accord-paris-2",
+   "kind": "comment",
+   "artwork": "accord-paris",
+   "room": null,
+   "text": "Signer, c'est bien. Tenir les engagements, c'est mieux. On est encore loin de la limite d'un degré et demi.",
+   "traits": {
+    "enthousiasme": 0.15,
+    "scepticisme": 0.95,
+    "humour": 0.3,
+    "technicite": 0.5,
+    "poesie": 0.05
+   }
+  },
+  {
+   "id": "accord-paris-3",
+   "kind": "comment",
+   "artwork": "accord-paris",
+   "room": null,
+   "text": "Faire s'entendre cent quatre-vingt-quinze pays… Moi, je n'arrive même pas à choisir une pizza avec mes amis.",
+   "traits": {
+    "enthousiasme": 0.55,
+    "scepticisme": 0.3,
+    "humour": 0.95,
+    "technicite": 0.15,
+    "poesie": 0.15
+   }
+  },
+  {
+   "id": "accord-paris-4",
+   "kind": "comment",
+   "artwork": "accord-paris",
+   "room": null,
+   "text": "Objectif : rester bien en dessous de deux degrés de réchauffement, et viser un degré et demi, avec des plans nationaux révisés tous les cinq ans.",
+   "traits": {
+    "enthousiasme": 0.35,
+    "scepticisme": 0.4,
+    "humour": 0.05,
+    "technicite": 0.95,
+    "poesie": 0.05
+   }
+  },
+  {
+   "id": "accord-paris-5",
+   "kind": "comment",
+   "artwork": "accord-paris",
+   "room": null,
+   "text": "Une signature commune pour une seule planète. Pour une fois, l'Humanité a parlé d'une seule voix.",
+   "traits": {
+    "enthousiasme": 0.45,
+    "scepticisme": 0.05,
+    "humour": 0.1,
+    "technicite": 0.1,
+    "poesie": 0.95
+   }
+  },
+  {
+   "id": "perovskite-1",
+   "kind": "comment",
+   "artwork": "perovskite",
+   "room": null,
+   "text": "Des panneaux solaires moins chers et plus efficaces, avec un matériau qu'on peut presque imprimer ! Génial.",
+   "traits": {
+    "enthousiasme": 0.95,
+    "scepticisme": 0.05,
+    "humour": 0.3,
+    "technicite": 0.25,
+    "poesie": 0.3
+   }
+  },
+  {
+   "id": "perovskite-2",
+   "kind": "comment",
+   "artwork": "perovskite",
+   "room": null,
+   "text": "Les pérovskites sont prometteuses, mais elles vieillissent mal à l'humidité. La durabilité reste le gros défi.",
+   "traits": {
+    "enthousiasme": 0.15,
+    "scepticisme": 0.95,
+    "humour": 0.3,
+    "technicite": 0.5,
+    "poesie": 0.05
+   }
+  },
+  {
+   "id": "perovskite-3",
+   "kind": "comment",
+   "artwork": "perovskite",
+   "room": null,
+   "text": "Pérovskite, on dirait le nom d'un méchant dans un film d'espionnage. Finalement, c'est un gentil.",
+   "traits": {
+    "enthousiasme": 0.55,
+    "scepticisme": 0.3,
+    "humour": 0.95,
+    "technicite": 0.15,
+    "poesie": 0.15
+   }
+  },
+  {
+   "id": "perovskite-4",
+   "kind": "comment",
+   "artwork": "perovskite",
+   "room": null,
+   "text": "En deux mille neuf, l'équipe de Miyasaka atteignait environ quatre pour cent de rendement. Les cellules tandem dépassent aujourd'hui trente pour cent.",
+   "traits": {
+    "enthousiasme": 0.35,
+    "scepticisme": 0.4,
+    "humour": 0.05,
+    "technicite": 0.95,
+    "poesie": 0.05
+   }
+  },
+  {
+   "id": "perovskite-5",
+   "kind": "comment",
+   "artwork": "perovskite",
+   "room": null,
+   "text": "Un cristal qui boit la lumière du soleil. Il y a quelque chose de magique à transformer un rayon en courant.",
+   "traits": {
+    "enthousiasme": 0.45,
+    "scepticisme": 0.05,
+    "humour": 0.1,
+    "technicite": 0.1,
+    "poesie": 0.95
+   }
+  },
+  {
+   "id": "fusion-nif-1",
+   "kind": "comment",
+   "artwork": "fusion-nif",
+   "room": null,
+   "text": "Pour la première fois, la fusion a produit plus d'énergie qu'elle n'en a reçu ! On a allumé une petite étoile sur Terre.",
+   "traits": {
+    "enthousiasme": 0.95,
+    "scepticisme": 0.05,
+    "humour": 0.3,
+    "technicite": 0.25,
+    "poesie": 0.3
+   }
+  },
+  {
+   "id": "fusion-nif-2",
+   "kind": "comment",
+   "artwork": "fusion-nif",
+   "room": null,
+   "text": "Plus d'énergie que celle des lasers sur la cible, oui. Mais pas plus que toute l'électricité consommée par l'installation.",
+   "traits": {
+    "enthousiasme": 0.15,
+    "scepticisme": 0.95,
+    "humour": 0.3,
+    "technicite": 0.5,
+    "poesie": 0.05
+   }
+  },
+  {
+   "id": "fusion-nif-3",
+   "kind": "comment",
+   "artwork": "fusion-nif",
+   "room": null,
+   "text": "Cent quatre-vingt-douze lasers pour chauffer une bille plus petite qu'un petit pois. C'est le micro-ondes le plus cher du monde.",
+   "traits": {
+    "enthousiasme": 0.55,
+    "scepticisme": 0.3,
+    "humour": 0.95,
+    "technicite": 0.15,
+    "poesie": 0.15
+   }
+  },
+  {
+   "id": "fusion-nif-4",
+   "kind": "comment",
+   "artwork": "fusion-nif",
+   "room": null,
+   "text": "Décembre deux mille vingt-deux : environ trois virgule un mégajoules produits pour deux virgule un injectés par les lasers.",
+   "traits": {
+    "enthousiasme": 0.35,
+    "scepticisme": 0.4,
+    "humour": 0.05,
+    "technicite": 0.95,
+    "poesie": 0.05
+   }
+  },
+  {
+   "id": "fusion-nif-5",
+   "kind": "comment",
+   "artwork": "fusion-nif",
+   "room": null,
+   "text": "Allumer une étoile dans une capsule minuscule. Le soleil, pendant une fraction de seconde, habitait en Californie.",
+   "traits": {
+    "enthousiasme": 0.45,
+    "scepticisme": 0.05,
+    "humour": 0.1,
+    "technicite": 0.1,
+    "poesie": 0.95
+   }
+  },
+  {
+   "id": "eoliennes-volantes-1",
+   "kind": "comment",
+   "artwork": "eoliennes-volantes",
+   "room": null,
+   "text": "Des cerfs-volants géants qui captent le vent à cinq cents mètres de haut ! Le cartel les date de deux mille trente et un.",
+   "traits": {
+    "enthousiasme": 0.95,
+    "scepticisme": 0.05,
+    "humour": 0.3,
+    "technicite": 0.25,
+    "poesie": 0.3
+   }
+  },
+  {
+   "id": "eoliennes-volantes-2",
+   "kind": "comment",
+   "artwork": "eoliennes-volantes",
+   "room": null,
+   "text": "Un câble, une aile et du vent fort… Et quand ça s'emmêle ou qu'un orage arrive, on fait comment ?",
+   "traits": {
+    "enthousiasme": 0.15,
+    "scepticisme": 0.95,
+    "humour": 0.3,
+    "technicite": 0.5,
+    "poesie": 0.05
+   }
+  },
+  {
+   "id": "eoliennes-volantes-3",
+   "kind": "comment",
+   "artwork": "eoliennes-volantes",
+   "room": null,
+   "text": "Enfin une excuse pour faire du cerf-volant au travail. « Je produis de l'électricité, chef ! »",
+   "traits": {
+    "enthousiasme": 0.55,
+    "scepticisme": 0.3,
+    "humour": 0.95,
+    "technicite": 0.15,
+    "poesie": 0.15
+   }
+  },
+  {
+   "id": "eoliennes-volantes-4",
+   "kind": "comment",
+   "artwork": "eoliennes-volantes",
+   "room": null,
+   "text": "Le vent est plus fort et plus régulier en altitude, et une aile utilise environ dix fois moins de matériaux qu'un mât d'éolienne.",
+   "traits": {
+    "enthousiasme": 0.35,
+    "scepticisme": 0.4,
+    "humour": 0.05,
+    "technicite": 0.95,
+    "poesie": 0.05
+   }
+  },
+  {
+   "id": "eoliennes-volantes-5",
+   "kind": "comment",
+   "artwork": "eoliennes-volantes",
+   "room": null,
+   "text": "Des ailes qui dansent au-dessus des villages et leur rendent la lumière. On dirait des oiseaux domestiqués.",
+   "traits": {
+    "enthousiasme": 0.45,
+    "scepticisme": 0.05,
+    "humour": 0.1,
+    "technicite": 0.1,
+    "poesie": 0.95
+   }
+  },
+  {
+   "id": "grande-muraille-verte-1",
+   "kind": "comment",
+   "artwork": "grande-muraille-verte",
+   "room": null,
+   "text": "Huit mille kilomètres d'arbres à travers l'Afrique, du Sénégal à Djibouti ! Quel projet magnifique.",
+   "traits": {
+    "enthousiasme": 0.95,
+    "scepticisme": 0.05,
+    "humour": 0.3,
+    "technicite": 0.25,
+    "poesie": 0.3
+   }
+  },
+  {
+   "id": "grande-muraille-verte-2",
+   "kind": "comment",
+   "artwork": "grande-muraille-verte",
+   "room": null,
+   "text": "Le projet a vraiment été lancé en deux mille sept, mais il a pris beaucoup de retard. Sa fin en deux mille quarante et un reste un souvenir du futur.",
+   "traits": {
+    "enthousiasme": 0.15,
+    "scepticisme": 0.95,
+    "humour": 0.3,
+    "technicite": 0.5,
+    "poesie": 0.05
+   }
+  },
+  {
+   "id": "grande-muraille-verte-3",
+   "kind": "comment",
+   "artwork": "grande-muraille-verte",
+   "room": null,
+   "text": "Une muraille qu'on a le droit d'escalader et qui fait de l'ombre. C'est la meilleure muraille du monde.",
+   "traits": {
+    "enthousiasme": 0.55,
+    "scepticisme": 0.3,
+    "humour": 0.95,
+    "technicite": 0.15,
+    "poesie": 0.15
+   }
+  },
+  {
+   "id": "grande-muraille-verte-4",
+   "kind": "comment",
+   "artwork": "grande-muraille-verte",
+   "room": null,
+   "text": "Le secret, c'est l'agroforesterie et les savoirs locaux : planter, oui, mais surtout restaurer les sols et les faire vivre.",
+   "traits": {
+    "enthousiasme": 0.35,
+    "scepticisme": 0.4,
+    "humour": 0.05,
+    "technicite": 0.95,
+    "poesie": 0.05
+   }
+  },
+  {
+   "id": "grande-muraille-verte-5",
+   "kind": "comment",
+   "artwork": "grande-muraille-verte",
+   "room": null,
+   "text": "Une ligne verte cousue à travers le désert, arbre après arbre, comme une cicatrice qui guérit.",
+   "traits": {
+    "enthousiasme": 0.45,
+    "scepticisme": 0.05,
+    "humour": 0.1,
+    "technicite": 0.1,
+    "poesie": 0.95
+   }
+  },
+  {
+   "id": "falcon9-atterrissage-1",
+   "kind": "comment",
+   "artwork": "falcon9-atterrissage",
+   "room": null,
+   "text": "Une fusée qui revient se poser debout toute seule ! La première fois, en décembre deux mille quinze, c'était de la science-fiction.",
+   "traits": {
+    "enthousiasme": 0.95,
+    "scepticisme": 0.05,
+    "humour": 0.3,
+    "technicite": 0.25,
+    "poesie": 0.3
+   }
+  },
+  {
+   "id": "falcon9-atterrissage-2",
+   "kind": "comment",
+   "artwork": "falcon9-atterrissage",
+   "room": null,
+   "text": "Réutiliser les fusées, d'accord. Mais ça a surtout servi à lancer des milliers de satellites qui encombrent le ciel.",
+   "traits": {
+    "enthousiasme": 0.15,
+    "scepticisme": 0.95,
+    "humour": 0.3,
+    "technicite": 0.5,
+    "poesie": 0.05
+   }
+  },
+  {
+   "id": "falcon9-atterrissage-3",
+   "kind": "comment",
+   "artwork": "falcon9-atterrissage",
+   "room": null,
+   "text": "Moi, quand je reviens de soirée, je ne me pose pas aussi droit que cette fusée.",
+   "traits": {
+    "enthousiasme": 0.55,
+    "scepticisme": 0.3,
+    "humour": 0.95,
+    "technicite": 0.15,
+    "poesie": 0.15
+   }
+  },
+  {
+   "id": "falcon9-atterrissage-4",
+   "kind": "comment",
+   "artwork": "falcon9-atterrissage",
+   "room": null,
+   "text": "Le premier étage freine avec ses moteurs, déploie des ailerons en grille puis des pieds, et se pose sur une barge ou à terre.",
+   "traits": {
+    "enthousiasme": 0.35,
+    "scepticisme": 0.4,
+    "humour": 0.05,
+    "technicite": 0.95,
+    "poesie": 0.05
+   }
+  },
+  {
+   "id": "falcon9-atterrissage-5",
+   "kind": "comment",
+   "artwork": "falcon9-atterrissage",
+   "room": null,
+   "text": "Une fusée qui rentre à la maison après avoir touché le ciel. Comme un oiseau qui revient au nid.",
+   "traits": {
+    "enthousiasme": 0.45,
+    "scepticisme": 0.05,
+    "humour": 0.1,
+    "technicite": 0.1,
+    "poesie": 0.95
+   }
+  },
+  {
+   "id": "ondes-gravitationnelles-1",
+   "kind": "comment",
+   "artwork": "ondes-gravitationnelles",
+   "room": null,
+   "text": "On a entendu deux trous noirs fusionner à plus d'un milliard d'années-lumière ! Einstein avait raison, cent ans après.",
+   "traits": {
+    "enthousiasme": 0.95,
+    "scepticisme": 0.05,
+    "humour": 0.3,
+    "technicite": 0.25,
+    "poesie": 0.3
+   }
+  },
+  {
+   "id": "ondes-gravitationnelles-2",
+   "kind": "comment",
+   "artwork": "ondes-gravitationnelles",
+   "room": null,
+   "text": "Mesurer une variation plus petite qu'un proton sur quatre kilomètres… Il a fallu des années pour convaincre que ce n'était pas du bruit.",
+   "traits": {
+    "enthousiasme": 0.15,
+    "scepticisme": 0.95,
+    "humour": 0.3,
+    "technicite": 0.5,
+    "poesie": 0.05
+   }
+  },
+  {
+   "id": "ondes-gravitationnelles-3",
+   "kind": "comment",
+   "artwork": "ondes-gravitationnelles",
+   "room": null,
+   "text": "Deux trous noirs qui se percutent, et nous on capte juste un petit « tchouip ». C'est le bruit le plus cher de l'univers.",
+   "traits": {
+    "enthousiasme": 0.55,
+    "scepticisme": 0.3,
+    "humour": 0.95,
+    "technicite": 0.15,
+    "poesie": 0.15
+   }
+  },
+  {
+   "id": "ondes-gravitationnelles-4",
+   "kind": "comment",
+   "artwork": "ondes-gravitationnelles",
+   "room": null,
+   "text": "LIGO mesure l'écart entre deux bras laser de quatre kilomètres. Signal du quatorze septembre deux mille quinze, Nobel en deux mille dix-sept.",
+   "traits": {
+    "enthousiasme": 0.35,
+    "scepticisme": 0.4,
+    "humour": 0.05,
+    "technicite": 0.95,
+    "poesie": 0.05
+   }
+  },
+  {
+   "id": "ondes-gravitationnelles-5",
+   "kind": "comment",
+   "artwork": "ondes-gravitationnelles",
+   "room": null,
+   "text": "L'espace lui-même a frissonné, et ce frisson a voyagé un milliard d'années pour arriver jusqu'à nous.",
+   "traits": {
+    "enthousiasme": 0.45,
+    "scepticisme": 0.05,
+    "humour": 0.1,
+    "technicite": 0.1,
+    "poesie": 0.95
+   }
+  },
+  {
+   "id": "philae-1",
+   "kind": "comment",
+   "artwork": "philae",
+   "room": null,
+   "text": "Un petit robot posé sur une comète, après dix ans de voyage ! L'Europe l'a fait, et c'est énorme.",
+   "traits": {
+    "enthousiasme": 0.95,
+    "scepticisme": 0.05,
+    "humour": 0.3,
+    "technicite": 0.25,
+    "poesie": 0.3
+   }
+  },
+  {
+   "id": "philae-2",
+   "kind": "comment",
+   "artwork": "philae",
+   "room": null,
+   "text": "Il a rebondi, il s'est retrouvé à l'ombre et ses batteries se sont vidées en quelques jours. Un succès… compliqué.",
+   "traits": {
+    "enthousiasme": 0.15,
+    "scepticisme": 0.95,
+    "humour": 0.3,
+    "technicite": 0.5,
+    "poesie": 0.05
+   }
+  },
+  {
+   "id": "philae-3",
+   "kind": "comment",
+   "artwork": "philae",
+   "room": null,
+   "text": "Philae a rebondi deux fois sur la comète. Le premier robot à rater son créneau de parking dans l'espace.",
+   "traits": {
+    "enthousiasme": 0.55,
+    "scepticisme": 0.3,
+    "humour": 0.95,
+    "technicite": 0.15,
+    "poesie": 0.15
+   }
+  },
+  {
+   "id": "philae-4",
+   "kind": "comment",
+   "artwork": "philae",
+   "room": null,
+   "text": "Rosetta a voyagé dix ans pour rejoindre la comète Tchourioumov-Guérassimenko, puis largué Philae en novembre deux mille quatorze.",
+   "traits": {
+    "enthousiasme": 0.35,
+    "scepticisme": 0.4,
+    "humour": 0.05,
+    "technicite": 0.95,
+    "poesie": 0.05
+   }
+  },
+  {
+   "id": "philae-5",
+   "kind": "comment",
+   "artwork": "philae",
+   "room": null,
+   "text": "Un petit robot endormi dans l'ombre d'une comète, qui s'est réveillé une dernière fois pour nous dire bonjour.",
+   "traits": {
+    "enthousiasme": 0.45,
+    "scepticisme": 0.05,
+    "humour": 0.1,
+    "technicite": 0.1,
+    "poesie": 0.95
+   }
+  },
+  {
+   "id": "jwst-1",
+   "kind": "comment",
+   "artwork": "jwst",
+   "room": null,
+   "text": "Le James Webb voit des galaxies nées juste après le Big Bang ! Ses images me donnent des frissons.",
+   "traits": {
+    "enthousiasme": 0.95,
+    "scepticisme": 0.05,
+    "humour": 0.3,
+    "technicite": 0.25,
+    "poesie": 0.3
+   }
+  },
+  {
+   "id": "jwst-2",
+   "kind": "comment",
+   "artwork": "jwst",
+   "room": null,
+   "text": "Dix milliards de dollars et des années de retard… Heureusement que les images valent le coup.",
+   "traits": {
+    "enthousiasme": 0.15,
+    "scepticisme": 0.95,
+    "humour": 0.3,
+    "technicite": 0.5,
+    "poesie": 0.05
+   }
+  },
+  {
+   "id": "jwst-3",
+   "kind": "comment",
+   "artwork": "jwst",
+   "room": null,
+   "text": "Un miroir de six mètres et demi, et moi je n'arrive pas à voir mes clés sur la table.",
+   "traits": {
+    "enthousiasme": 0.55,
+    "scepticisme": 0.3,
+    "humour": 0.95,
+    "technicite": 0.15,
+    "poesie": 0.15
+   }
+  },
+  {
+   "id": "jwst-4",
+   "kind": "comment",
+   "artwork": "jwst",
+   "room": null,
+   "text": "Il observe en infrarouge, depuis le point de Lagrange L deux, à un million et demi de kilomètres, protégé par un pare-soleil géant.",
+   "traits": {
+    "enthousiasme": 0.35,
+    "scepticisme": 0.4,
+    "humour": 0.05,
+    "technicite": 0.95,
+    "poesie": 0.05
+   }
+  },
+  {
+   "id": "jwst-5",
+   "kind": "comment",
+   "artwork": "jwst",
+   "room": null,
+   "text": "Regarder si loin, c'est regarder dans le passé. Ce télescope lit la lumière d'un univers encore enfant.",
+   "traits": {
+    "enthousiasme": 0.45,
+    "scepticisme": 0.05,
+    "humour": 0.1,
+    "technicite": 0.1,
+    "poesie": 0.95
+   }
+  },
+  {
+   "id": "premiers-pas-mars-1",
+   "kind": "comment",
+   "artwork": "premiers-pas-mars",
+   "room": null,
+   "text": "Six astronautes de cinq pays sur Mars ! D'après le cartel, ce sera en deux mille trente-sept. J'ai déjà hâte.",
+   "traits": {
+    "enthousiasme": 0.95,
+    "scepticisme": 0.05,
+    "humour": 0.3,
+    "technicite": 0.25,
+    "poesie": 0.3
+   }
+  },
+  {
+   "id": "premiers-pas-mars-2",
+   "kind": "comment",
+   "artwork": "premiers-pas-mars",
+   "room": null,
+   "text": "Sept mois de voyage, les radiations, le retour… Je doute qu'on y soit en deux mille trente-sept. C'est un souvenir du futur, après tout.",
+   "traits": {
+    "enthousiasme": 0.15,
+    "scepticisme": 0.95,
+    "humour": 0.3,
+    "technicite": 0.5,
+    "poesie": 0.05
+   }
+  },
+  {
+   "id": "premiers-pas-mars-3",
+   "kind": "comment",
+   "artwork": "premiers-pas-mars",
+   "room": null,
+   "text": "Sept mois de voyage dans une boîte de conserve. J'espère qu'ils ont pris assez de séries à regarder.",
+   "traits": {
+    "enthousiasme": 0.55,
+    "scepticisme": 0.3,
+    "humour": 0.95,
+    "technicite": 0.15,
+    "poesie": 0.15
+   }
+  },
+  {
+   "id": "premiers-pas-mars-4",
+   "kind": "comment",
+   "artwork": "premiers-pas-mars",
+   "room": null,
+   "text": "Ils se posent dans le cratère Jezero, là où le rover Perseverance cherche déjà des traces de vie ancienne depuis deux mille vingt et un.",
+   "traits": {
+    "enthousiasme": 0.35,
+    "scepticisme": 0.4,
+    "humour": 0.05,
+    "technicite": 0.95,
+    "poesie": 0.05
+   }
+  },
+  {
+   "id": "premiers-pas-mars-5",
+   "kind": "comment",
+   "artwork": "premiers-pas-mars",
+   "room": null,
+   "text": "« Nous venons en paix, pour toute l'Humanité. » Une phrase choisie par des enfants, pour un nouveau monde.",
+   "traits": {
+    "enthousiasme": 0.45,
+    "scepticisme": 0.05,
+    "humour": 0.1,
+    "technicite": 0.1,
+    "poesie": 0.95
+   }
+  },
+  {
+   "id": "iphone-1",
+   "kind": "comment",
+   "artwork": "iphone",
+   "room": null,
+   "text": "Un téléphone, un baladeur et Internet dans un seul écran ! En deux mille sept, ça a tout changé.",
+   "traits": {
+    "enthousiasme": 0.95,
+    "scepticisme": 0.05,
+    "humour": 0.3,
+    "technicite": 0.25,
+    "poesie": 0.3
+   }
+  },
+  {
+   "id": "iphone-2",
+   "kind": "comment",
+   "artwork": "iphone",
+   "room": null,
+   "text": "Il a tout changé, oui… y compris notre capacité à rester une heure sans regarder un écran.",
+   "traits": {
+    "enthousiasme": 0.15,
+    "scepticisme": 0.95,
+    "humour": 0.3,
+    "technicite": 0.5,
+    "poesie": 0.05
+   }
+  },
+  {
+   "id": "iphone-3",
+   "kind": "comment",
+   "artwork": "iphone",
+   "room": null,
+   "text": "Avant, on se perdait en ville. Maintenant, on se perd dans les vidéos de chats.",
+   "traits": {
+    "enthousiasme": 0.55,
+    "scepticisme": 0.3,
+    "humour": 0.95,
+    "technicite": 0.15,
+    "poesie": 0.15
+   }
+  },
+  {
+   "id": "iphone-4",
+   "kind": "comment",
+   "artwork": "iphone",
+   "room": null,
+   "text": "L'écran tactile capacitif multipoint a permis de piloter tout l'appareil au doigt, sans stylet ni clavier physique.",
+   "traits": {
+    "enthousiasme": 0.35,
+    "scepticisme": 0.4,
+    "humour": 0.05,
+    "technicite": 0.95,
+    "poesie": 0.05
+   }
+  },
+  {
+   "id": "iphone-5",
+   "kind": "comment",
+   "artwork": "iphone",
+   "room": null,
+   "text": "Le monde entier tient dans une poche. Parfois, j'aimerais qu'il y reste un peu plus longtemps.",
+   "traits": {
+    "enthousiasme": 0.45,
+    "scepticisme": 0.05,
+    "humour": 0.1,
+    "technicite": 0.1,
+    "poesie": 0.95
+   }
+  },
+  {
+   "id": "raspberry-pi-1",
+   "kind": "comment",
+   "artwork": "raspberry-pi",
+   "room": null,
+   "text": "Un vrai ordinateur pour environ trente-cinq dollars ! Des millions d'enfants ont appris à coder grâce à lui.",
+   "traits": {
+    "enthousiasme": 0.95,
+    "scepticisme": 0.05,
+    "humour": 0.3,
+    "technicite": 0.25,
+    "poesie": 0.3
+   }
+  },
+  {
+   "id": "raspberry-pi-2",
+   "kind": "comment",
+   "artwork": "raspberry-pi",
+   "room": null,
+   "text": "Pas cher, oui, mais il faut ajouter l'écran, le clavier, l'alimentation… La facture grimpe vite.",
+   "traits": {
+    "enthousiasme": 0.15,
+    "scepticisme": 0.95,
+    "humour": 0.3,
+    "technicite": 0.5,
+    "poesie": 0.05
+   }
+  },
+  {
+   "id": "raspberry-pi-3",
+   "kind": "comment",
+   "artwork": "raspberry-pi",
+   "room": null,
+   "text": "Un ordinateur de la taille d'une carte de crédit. Enfin un ordi qui ne me coûte pas une carte de crédit.",
+   "traits": {
+    "enthousiasme": 0.55,
+    "scepticisme": 0.3,
+    "humour": 0.95,
+    "technicite": 0.15,
+    "poesie": 0.15
+   }
+  },
+  {
+   "id": "raspberry-pi-4",
+   "kind": "comment",
+   "artwork": "raspberry-pi",
+   "room": null,
+   "text": "Lancé en deux mille douze avec ses broches GPIO, il pilote des capteurs, des robots et même des stations météo.",
+   "traits": {
+    "enthousiasme": 0.35,
+    "scepticisme": 0.4,
+    "humour": 0.05,
+    "technicite": 0.95,
+    "poesie": 0.05
+   }
+  },
+  {
+   "id": "raspberry-pi-5",
+   "kind": "comment",
+   "artwork": "raspberry-pi",
+   "room": null,
+   "text": "Une petite carte verte sans boîtier, comme une graine. On y plante une idée, et un projet pousse.",
+   "traits": {
+    "enthousiasme": 0.45,
+    "scepticisme": 0.05,
+    "humour": 0.1,
+    "technicite": 0.1,
+    "poesie": 0.95
+   }
+  },
+  {
+   "id": "transformer-1",
+   "kind": "comment",
+   "artwork": "transformer",
+   "room": null,
+   "text": "Un seul article de deux mille dix-sept, et toutes les IA modernes en découlent ! Quel héritage.",
+   "traits": {
+    "enthousiasme": 0.95,
+    "scepticisme": 0.05,
+    "humour": 0.3,
+    "technicite": 0.25,
+    "poesie": 0.3
+   }
+  },
+  {
+   "id": "transformer-2",
+   "kind": "comment",
+   "artwork": "transformer",
+   "room": null,
+   "text": "« Attention is all you need »… Il faut aussi des milliers de cartes graphiques et beaucoup d'électricité.",
+   "traits": {
+    "enthousiasme": 0.15,
+    "scepticisme": 0.95,
+    "humour": 0.3,
+    "technicite": 0.5,
+    "poesie": 0.05
+   }
+  },
+  {
+   "id": "transformer-3",
+   "kind": "comment",
+   "artwork": "transformer",
+   "room": null,
+   "text": "Le titre dit que l'attention suffit. Mon prof de maths dit pareil, mais ça n'a jamais marché sur moi.",
+   "traits": {
+    "enthousiasme": 0.55,
+    "scepticisme": 0.3,
+    "humour": 0.95,
+    "technicite": 0.15,
+    "poesie": 0.15
+   }
+  },
+  {
+   "id": "transformer-4",
+   "kind": "comment",
+   "artwork": "transformer",
+   "room": null,
+   "text": "Le mécanisme d'attention compare chaque mot à tous les autres en parallèle, au lieu de lire la phrase mot par mot.",
+   "traits": {
+    "enthousiasme": 0.35,
+    "scepticisme": 0.4,
+    "humour": 0.05,
+    "technicite": 0.95,
+    "poesie": 0.05
+   }
+  },
+  {
+   "id": "transformer-5",
+   "kind": "comment",
+   "artwork": "transformer",
+   "room": null,
+   "text": "Une machine qui apprend à faire attention. C'est peut-être la plus humaine de ses qualités.",
+   "traits": {
+    "enthousiasme": 0.45,
+    "scepticisme": 0.05,
+    "humour": 0.1,
+    "technicite": 0.1,
+    "poesie": 0.95
+   }
+  },
+  {
+   "id": "ia-grand-public-1",
+   "kind": "comment",
+   "artwork": "ia-grand-public",
+   "room": null,
+   "text": "Discuter avec une IA en langage naturel, accessible à tout le monde depuis deux mille vingt-deux ! Quelle bascule.",
+   "traits": {
+    "enthousiasme": 0.95,
+    "scepticisme": 0.05,
+    "humour": 0.3,
+    "technicite": 0.25,
+    "poesie": 0.3
+   }
+  },
+  {
+   "id": "ia-grand-public-2",
+   "kind": "comment",
+   "artwork": "ia-grand-public",
+   "room": null,
+   "text": "Elle parle très bien, mais elle peut se tromper avec beaucoup d'assurance. Il faut toujours vérifier.",
+   "traits": {
+    "enthousiasme": 0.15,
+    "scepticisme": 0.95,
+    "humour": 0.3,
+    "technicite": 0.5,
+    "poesie": 0.05
+   }
+  },
+  {
+   "id": "ia-grand-public-3",
+   "kind": "comment",
+   "artwork": "ia-grand-public",
+   "room": null,
+   "text": "J'ai demandé à une IA de m'écrire un poème sur mon chat. Mon chat n'a pas été impressionné.",
+   "traits": {
+    "enthousiasme": 0.55,
+    "scepticisme": 0.3,
+    "humour": 0.95,
+    "technicite": 0.15,
+    "poesie": 0.15
+   }
+  },
+  {
+   "id": "ia-grand-public-4",
+   "kind": "comment",
+   "artwork": "ia-grand-public",
+   "room": null,
+   "text": "Ce sont de grands modèles de langage Transformer, affinés avec des retours humains pour suivre les consignes.",
+   "traits": {
+    "enthousiasme": 0.35,
+    "scepticisme": 0.4,
+    "humour": 0.05,
+    "technicite": 0.95,
+    "poesie": 0.05
+   }
+  },
+  {
+   "id": "ia-grand-public-5",
+   "kind": "comment",
+   "artwork": "ia-grand-public",
+   "room": null,
+   "text": "On a appris aux machines à converser. Reste à savoir ce que nous, on a envie de leur dire.",
+   "traits": {
+    "enthousiasme": 0.45,
+    "scepticisme": 0.05,
+    "humour": 0.1,
+    "technicite": 0.1,
+    "poesie": 0.95
+   }
+  },
+  {
+   "id": "traducteur-universel-1",
+   "kind": "comment",
+   "artwork": "traducteur-universel",
+   "room": null,
+   "text": "Une oreillette qui traduit plus de deux mille langues, même hors ligne ! Le cartel dit deux mille vingt-neuf, vivement.",
+   "traits": {
+    "enthousiasme": 0.95,
+    "scepticisme": 0.05,
+    "humour": 0.3,
+    "technicite": 0.25,
+    "poesie": 0.3
+   }
+  },
+  {
+   "id": "traducteur-universel-2",
+   "kind": "comment",
+   "artwork": "traducteur-universel",
+   "room": null,
+   "text": "Traduire les mots, oui. Traduire l'humour et les sous-entendus, j'attends de voir ce souvenir du futur.",
+   "traits": {
+    "enthousiasme": 0.15,
+    "scepticisme": 0.95,
+    "humour": 0.3,
+    "technicite": 0.5,
+    "poesie": 0.05
+   }
+  },
+  {
+   "id": "traducteur-universel-3",
+   "kind": "comment",
+   "artwork": "traducteur-universel",
+   "room": null,
+   "text": "Enfin je vais comprendre ce que mon chat me dit à cinq heures du matin. Bon, c'est sûrement « croquettes ».",
+   "traits": {
+    "enthousiasme": 0.55,
+    "scepticisme": 0.3,
+    "humour": 0.95,
+    "technicite": 0.15,
+    "poesie": 0.15
+   }
+  },
+  {
+   "id": "traducteur-universel-4",
+   "kind": "comment",
+   "artwork": "traducteur-universel",
+   "room": null,
+   "text": "Tout tourne sur l'appareil, sans connexion ni collecte de données, et les lunettes associées traduisent même la langue des signes.",
+   "traits": {
+    "enthousiasme": 0.35,
+    "scepticisme": 0.4,
+    "humour": 0.05,
+    "technicite": 0.95,
+    "poesie": 0.05
+   }
+  },
+  {
+   "id": "traducteur-universel-5",
+   "kind": "comment",
+   "artwork": "traducteur-universel",
+   "room": null,
+   "text": "Le jour où toutes les langues se comprennent, Babel n'est plus une tour qui tombe, mais un pont.",
+   "traits": {
+    "enthousiasme": 0.45,
+    "scepticisme": 0.05,
+    "humour": 0.1,
+    "technicite": 0.1,
+    "poesie": 0.95
+   }
+  },
+  {
+   "id": "ia-frugale-1",
+   "kind": "comment",
+   "artwork": "ia-frugale",
+   "room": null,
+   "text": "Une IA aussi douée qu'en deux mille vingt-six, mais mille fois plus sobre ! D'après le cartel, ce sera en deux mille trente-trois.",
+   "traits": {
+    "enthousiasme": 0.95,
+    "scepticisme": 0.05,
+    "humour": 0.3,
+    "technicite": 0.25,
+    "poesie": 0.3
+   }
+  },
+  {
+   "id": "ia-frugale-2",
+   "kind": "comment",
+   "artwork": "ia-frugale",
+   "room": null,
+   "text": "Mille fois moins d'énergie ? C'est un souvenir du futur bien optimiste. Je veux voir les mesures.",
+   "traits": {
+    "enthousiasme": 0.15,
+    "scepticisme": 0.95,
+    "humour": 0.3,
+    "technicite": 0.5,
+    "poesie": 0.05
+   }
+  },
+  {
+   "id": "ia-frugale-3",
+   "kind": "comment",
+   "artwork": "ia-frugale",
+   "room": null,
+   "text": "Une IA qui tourne avec un petit panneau solaire. Les jours de pluie, elle doit être un peu bête.",
+   "traits": {
+    "enthousiasme": 0.55,
+    "scepticisme": 0.3,
+    "humour": 0.95,
+    "technicite": 0.15,
+    "poesie": 0.15
+   }
+  },
+  {
+   "id": "ia-frugale-4",
+   "kind": "comment",
+   "artwork": "ia-frugale",
+   "room": null,
+   "text": "Des puces inspirées du cerveau, dites neuromorphiques, et des modèles plus petits qui tournent directement sur le téléphone.",
+   "traits": {
+    "enthousiasme": 0.35,
+    "scepticisme": 0.4,
+    "humour": 0.05,
+    "technicite": 0.95,
+    "poesie": 0.05
+   }
+  },
+  {
+   "id": "ia-frugale-5",
+   "kind": "comment",
+   "artwork": "ia-frugale",
+   "room": null,
+   "text": "L'intelligence qui apprend la sobriété. Peut-être la plus belle preuve d'intelligence, finalement.",
+   "traits": {
+    "enthousiasme": 0.45,
+    "scepticisme": 0.05,
+    "humour": 0.1,
+    "technicite": 0.1,
+    "poesie": 0.95
+   }
+  },
+  {
+   "id": "salle-hall-1",
+   "kind": "comment",
+   "artwork": null,
+   "room": "hall",
+   "text": "Tout commence ici ! J'ai hâte de voir les salles, il y a vingt ans d'inventions à découvrir.",
+   "traits": {
+    "enthousiasme": 0.95,
+    "scepticisme": 0.05,
+    "humour": 0.3,
+    "technicite": 0.25,
+    "poesie": 0.3
+   }
+  },
+  {
+   "id": "salle-hall-2",
+   "kind": "comment",
+   "artwork": null,
+   "room": "hall",
+   "text": "Un musée qui vient du futur… J'espère qu'ils ont gardé un plan papier, au cas où.",
+   "traits": {
+    "enthousiasme": 0.55,
+    "scepticisme": 0.3,
+    "humour": 0.95,
+    "technicite": 0.15,
+    "poesie": 0.15
+   }
+  },
+  {
+   "id": "salle-hall-3",
+   "kind": "comment",
+   "artwork": null,
+   "room": "hall",
+   "text": "Ce hall ressemble à une porte entre deux époques. On entre en deux mille vingt-six, on ressort en deux mille quarante-six.",
+   "traits": {
+    "enthousiasme": 0.45,
+    "scepticisme": 0.05,
+    "humour": 0.1,
+    "technicite": 0.1,
+    "poesie": 0.95
+   }
+  },
+  {
+   "id": "salle-sante-1",
+   "kind": "comment",
+   "artwork": null,
+   "room": "sante",
+   "text": "Cette salle me donne de l'espoir : soigner, réparer, comprendre le vivant, c'est la plus belle des aventures.",
+   "traits": {
+    "enthousiasme": 0.95,
+    "scepticisme": 0.05,
+    "humour": 0.3,
+    "technicite": 0.25,
+    "poesie": 0.3
+   }
+  },
+  {
+   "id": "salle-sante-2",
+   "kind": "comment",
+   "artwork": null,
+   "room": "sante",
+   "text": "Les progrès en santé sont immenses, mais ils n'arrivent pas partout au même moment. C'est ça, le vrai défi.",
+   "traits": {
+    "enthousiasme": 0.15,
+    "scepticisme": 0.95,
+    "humour": 0.3,
+    "technicite": 0.5,
+    "poesie": 0.05
+   }
+  },
+  {
+   "id": "salle-sante-3",
+   "kind": "comment",
+   "artwork": null,
+   "room": "sante",
+   "text": "Le point commun de cette salle : on lit et on réécrit l'information du vivant, l'ADN, l'ARN, les protéines.",
+   "traits": {
+    "enthousiasme": 0.35,
+    "scepticisme": 0.4,
+    "humour": 0.05,
+    "technicite": 0.95,
+    "poesie": 0.05
+   }
+  },
+  {
+   "id": "salle-sante-4",
+   "kind": "comment",
+   "artwork": null,
+   "room": "sante",
+   "text": "Ici, chaque œuvre est une victoire sur la douleur. On devrait y parler à voix basse.",
+   "traits": {
+    "enthousiasme": 0.45,
+    "scepticisme": 0.05,
+    "humour": 0.1,
+    "technicite": 0.1,
+    "poesie": 0.95
+   }
+  },
+  {
+   "id": "salle-climat-1",
+   "kind": "comment",
+   "artwork": null,
+   "room": "climat",
+   "text": "Énergie propre, accords mondiaux, forêts qui repoussent : cette salle prouve qu'on peut encore agir !",
+   "traits": {
+    "enthousiasme": 0.95,
+    "scepticisme": 0.05,
+    "humour": 0.3,
+    "technicite": 0.25,
+    "poesie": 0.3
+   }
+  },
+  {
+   "id": "salle-climat-2",
+   "kind": "comment",
+   "artwork": null,
+   "room": "climat",
+   "text": "Les solutions existent, c'est vrai. La question, c'est de les déployer assez vite.",
+   "traits": {
+    "enthousiasme": 0.15,
+    "scepticisme": 0.95,
+    "humour": 0.3,
+    "technicite": 0.5,
+    "poesie": 0.05
+   }
+  },
+  {
+   "id": "salle-climat-3",
+   "kind": "comment",
+   "artwork": null,
+   "room": "climat",
+   "text": "Le défi technique du climat, c'est surtout le stockage : produire propre, c'est bien, mais il faut garder l'énergie.",
+   "traits": {
+    "enthousiasme": 0.35,
+    "scepticisme": 0.4,
+    "humour": 0.05,
+    "technicite": 0.95,
+    "poesie": 0.05
+   }
+  },
+  {
+   "id": "salle-climat-4",
+   "kind": "comment",
+   "artwork": null,
+   "room": "climat",
+   "text": "Cette salle sent presque le vent et la terre mouillée. On y respire mieux.",
+   "traits": {
+    "enthousiasme": 0.45,
+    "scepticisme": 0.05,
+    "humour": 0.1,
+    "technicite": 0.1,
+    "poesie": 0.95
+   }
+  },
+  {
+   "id": "salle-espace-1",
+   "kind": "comment",
+   "artwork": null,
+   "room": "espace",
+   "text": "Fusées, télescopes, comètes : cette salle me donne envie de devenir astronaute !",
+   "traits": {
+    "enthousiasme": 0.95,
+    "scepticisme": 0.05,
+    "humour": 0.3,
+    "technicite": 0.25,
+    "poesie": 0.3
+   }
+  },
+  {
+   "id": "salle-espace-2",
+   "kind": "comment",
+   "artwork": null,
+   "room": "espace",
+   "text": "L'espace fait rêver, mais je me demande toujours ce que ça coûte et à qui ça profite.",
+   "traits": {
+    "enthousiasme": 0.15,
+    "scepticisme": 0.95,
+    "humour": 0.3,
+    "technicite": 0.5,
+    "poesie": 0.05
+   }
+  },
+  {
+   "id": "salle-espace-3",
+   "kind": "comment",
+   "artwork": null,
+   "room": "espace",
+   "text": "Dans l'espace, personne ne vous entend crier. Dans ce musée non plus, heureusement.",
+   "traits": {
+    "enthousiasme": 0.55,
+    "scepticisme": 0.3,
+    "humour": 0.95,
+    "technicite": 0.15,
+    "poesie": 0.15
+   }
+  },
+  {
+   "id": "salle-espace-4",
+   "kind": "comment",
+   "artwork": null,
+   "room": "espace",
+   "text": "Lever les yeux, c'est le plus vieux geste de l'Humanité. Cette salle le prolonge jusqu'aux étoiles.",
+   "traits": {
+    "enthousiasme": 0.45,
+    "scepticisme": 0.05,
+    "humour": 0.1,
+    "technicite": 0.1,
+    "poesie": 0.95
+   }
+  },
+  {
+   "id": "salle-numerique-1",
+   "kind": "comment",
+   "artwork": null,
+   "room": "numerique",
+   "text": "Du smartphone à l'IA en vingt ans, on a vécu une révolution en accéléré !",
+   "traits": {
+    "enthousiasme": 0.95,
+    "scepticisme": 0.05,
+    "humour": 0.3,
+    "technicite": 0.25,
+    "poesie": 0.3
+   }
+  },
+  {
+   "id": "salle-numerique-2",
+   "kind": "comment",
+   "artwork": null,
+   "room": "numerique",
+   "text": "Le numérique a tout changé, mais il consomme énormément d'énergie et de métaux rares. On l'oublie trop.",
+   "traits": {
+    "enthousiasme": 0.15,
+    "scepticisme": 0.95,
+    "humour": 0.3,
+    "technicite": 0.5,
+    "poesie": 0.05
+   }
+  },
+  {
+   "id": "salle-numerique-3",
+   "kind": "comment",
+   "artwork": null,
+   "room": "numerique",
+   "text": "Cette salle n'a pas de Wi-Fi gratuit. Pour une salle du numérique, c'est un peu vexant.",
+   "traits": {
+    "enthousiasme": 0.55,
+    "scepticisme": 0.3,
+    "humour": 0.95,
+    "technicite": 0.15,
+    "poesie": 0.15
+   }
+  },
+  {
+   "id": "salle-numerique-4",
+   "kind": "comment",
+   "artwork": null,
+   "room": "numerique",
+   "text": "Tout tient dans trois ingrédients : des puces plus puissantes, des réseaux partout et beaucoup de données.",
+   "traits": {
+    "enthousiasme": 0.35,
+    "scepticisme": 0.4,
+    "humour": 0.05,
+    "technicite": 0.95,
+    "poesie": 0.05
+   }
+  },
+  {
+   "id": "global-1",
+   "kind": "comment",
+   "artwork": null,
+   "room": null,
+   "text": "Ce musée est incroyable, chaque salle raconte une victoire de l'Humanité !",
+   "traits": {
+    "enthousiasme": 0.95,
+    "scepticisme": 0.05,
+    "humour": 0.3,
+    "technicite": 0.25,
+    "poesie": 0.3
+   }
+  },
+  {
+   "id": "global-2",
+   "kind": "comment",
+   "artwork": null,
+   "room": null,
+   "text": "Les œuvres marquées « futur » me laissent perplexe. Qui peut savoir ce qui arrivera vraiment ?",
+   "traits": {
+    "enthousiasme": 0.15,
+    "scepticisme": 0.95,
+    "humour": 0.3,
+    "technicite": 0.5,
+    "poesie": 0.05
+   }
+  },
+  {
+   "id": "global-3",
+   "kind": "comment",
+   "artwork": null,
+   "room": null,
+   "text": "On vient pour la culture, on reste pour les banquettes. Elles sont très confortables.",
+   "traits": {
+    "enthousiasme": 0.55,
+    "scepticisme": 0.3,
+    "humour": 0.95,
+    "technicite": 0.15,
+    "poesie": 0.15
+   }
+  },
+  {
+   "id": "global-4",
+   "kind": "comment",
+   "artwork": null,
+   "room": null,
+   "text": "Ce qui me frappe, c'est la vitesse : vingt ans, c'est très court pour autant d'innovations.",
+   "traits": {
+    "enthousiasme": 0.35,
+    "scepticisme": 0.4,
+    "humour": 0.05,
+    "technicite": 0.95,
+    "poesie": 0.05
+   }
+  },
+  {
+   "id": "global-5",
+   "kind": "comment",
+   "artwork": null,
+   "room": null,
+   "text": "Se promener ici, c'est feuilleter un album de famille de l'Humanité.",
+   "traits": {
+    "enthousiasme": 0.45,
+    "scepticisme": 0.05,
+    "humour": 0.1,
+    "technicite": 0.1,
+    "poesie": 0.95
+   }
+  },
+  {
+   "id": "reponse-1",
+   "kind": "reply",
+   "artwork": null,
+   "room": null,
+   "text": "Exactement ! Je pensais la même chose.",
+   "traits": {
+    "enthousiasme": 0.95,
+    "scepticisme": 0.05,
+    "humour": 0.3,
+    "technicite": 0.25,
+    "poesie": 0.3
+   }
+  },
+  {
+   "id": "reponse-2",
+   "kind": "reply",
+   "artwork": null,
+   "room": null,
+   "text": "Oh oui, et franchement, ça me donne des frissons.",
+   "traits": {
+    "enthousiasme": 0.95,
+    "scepticisme": 0.05,
+    "humour": 0.3,
+    "technicite": 0.25,
+    "poesie": 0.3
+   }
+  },
+  {
+   "id": "reponse-3",
+   "kind": "reply",
+   "artwork": null,
+   "room": null,
+   "text": "Tu as raison, c'est une des plus belles pièces du musée !",
+   "traits": {
+    "enthousiasme": 0.95,
+    "scepticisme": 0.05,
+    "humour": 0.3,
+    "technicite": 0.25,
+    "poesie": 0.3
+   }
+  },
+  {
+   "id": "reponse-4",
+   "kind": "reply",
+   "artwork": null,
+   "room": null,
+   "text": "Carrément ! Imagine la tête des inventeurs le jour où ça a marché.",
+   "traits": {
+    "enthousiasme": 0.95,
+    "scepticisme": 0.05,
+    "humour": 0.3,
+    "technicite": 0.25,
+    "poesie": 0.3
+   }
+  },
+  {
+   "id": "reponse-5",
+   "kind": "reply",
+   "artwork": null,
+   "room": null,
+   "text": "Hmm, j'ai un doute. Il faudrait voir les sources.",
+   "traits": {
+    "enthousiasme": 0.15,
+    "scepticisme": 0.95,
+    "humour": 0.3,
+    "technicite": 0.5,
+    "poesie": 0.05
+   }
+  },
+  {
+   "id": "reponse-6",
+   "kind": "reply",
+   "artwork": null,
+   "room": null,
+   "text": "C'est joli sur un cartel, mais en vrai, c'est toujours plus compliqué.",
+   "traits": {
+    "enthousiasme": 0.15,
+    "scepticisme": 0.95,
+    "humour": 0.3,
+    "technicite": 0.5,
+    "poesie": 0.05
+   }
+  },
+  {
+   "id": "reponse-7",
+   "kind": "reply",
+   "artwork": null,
+   "room": null,
+   "text": "Tu y crois vraiment ? Moi, j'attends des preuves.",
+   "traits": {
+    "enthousiasme": 0.15,
+    "scepticisme": 0.95,
+    "humour": 0.3,
+    "technicite": 0.5,
+    "poesie": 0.05
+   }
+  },
+  {
+   "id": "reponse-8",
+   "kind": "reply",
+   "artwork": null,
+   "room": null,
+   "text": "D'accord, mais à quel prix, et pour qui ?",
+   "traits": {
+    "enthousiasme": 0.15,
+    "scepticisme": 0.95,
+    "humour": 0.3,
+    "technicite": 0.5,
+    "poesie": 0.05
+   }
+  },
+  {
+   "id": "reponse-9",
+   "kind": "reply",
+   "artwork": null,
+   "room": null,
+   "text": "Ha ! Je le note, je le ressortirai au prochain repas de famille.",
+   "traits": {
+    "enthousiasme": 0.55,
+    "scepticisme": 0.3,
+    "humour": 0.95,
+    "technicite": 0.15,
+    "poesie": 0.15
+   }
+  },
+  {
+   "id": "reponse-10",
+   "kind": "reply",
+   "artwork": null,
+   "room": null,
+   "text": "Tu dis ça, mais tu n'arrives même pas à régler l'heure de ton micro-ondes.",
+   "traits": {
+    "enthousiasme": 0.55,
+    "scepticisme": 0.3,
+    "humour": 0.95,
+    "technicite": 0.15,
+    "poesie": 0.15
+   }
+  },
+  {
+   "id": "reponse-11",
+   "kind": "reply",
+   "artwork": null,
+   "room": null,
+   "text": "Bon, moi je retiens surtout qu'il y a une banquette juste là.",
+   "traits": {
+    "enthousiasme": 0.55,
+    "scepticisme": 0.3,
+    "humour": 0.95,
+    "technicite": 0.15,
+    "poesie": 0.15
+   }
+  },
+  {
+   "id": "reponse-12",
+   "kind": "reply",
+   "artwork": null,
+   "room": null,
+   "text": "Si je comprends bien, c'est de la magie, mais avec des équations.",
+   "traits": {
+    "enthousiasme": 0.55,
+    "scepticisme": 0.3,
+    "humour": 0.95,
+    "technicite": 0.15,
+    "poesie": 0.15
+   }
+  },
+  {
+   "id": "reponse-13",
+   "kind": "reply",
+   "artwork": null,
+   "room": null,
+   "text": "Petite précision : le plus dur, ce n'est pas l'idée, c'est de passer à grande échelle.",
+   "traits": {
+    "enthousiasme": 0.35,
+    "scepticisme": 0.4,
+    "humour": 0.05,
+    "technicite": 0.95,
+    "poesie": 0.05
+   }
+  },
+  {
+   "id": "reponse-14",
+   "kind": "reply",
+   "artwork": null,
+   "room": null,
+   "text": "Techniquement, c'est des années de prototypes ratés avant le succès qu'on voit ici.",
+   "traits": {
+    "enthousiasme": 0.35,
+    "scepticisme": 0.4,
+    "humour": 0.05,
+    "technicite": 0.95,
+    "poesie": 0.05
+   }
+  },
+  {
+   "id": "reponse-15",
+   "kind": "reply",
+   "artwork": null,
+   "room": null,
+   "text": "Il faudrait regarder les chiffres de près, le rendement change tout.",
+   "traits": {
+    "enthousiasme": 0.35,
+    "scepticisme": 0.4,
+    "humour": 0.05,
+    "technicite": 0.95,
+    "poesie": 0.05
+   }
+  },
+  {
+   "id": "reponse-16",
+   "kind": "reply",
+   "artwork": null,
+   "room": null,
+   "text": "Ce qui compte, c'est que ce soit reproductible. Sinon, ce n'est qu'une démo.",
+   "traits": {
+    "enthousiasme": 0.35,
+    "scepticisme": 0.4,
+    "humour": 0.05,
+    "technicite": 0.95,
+    "poesie": 0.05
+   }
+  },
+  {
+   "id": "reponse-17",
+   "kind": "reply",
+   "artwork": null,
+   "room": null,
+   "text": "C'est beau, on dirait que le temps s'arrête devant cette œuvre.",
+   "traits": {
+    "enthousiasme": 0.45,
+    "scepticisme": 0.05,
+    "humour": 0.1,
+    "technicite": 0.1,
+    "poesie": 0.95
+   }
+  },
+  {
+   "id": "reponse-18",
+   "kind": "reply",
+   "artwork": null,
+   "room": null,
+   "text": "Chaque invention commence par un rêve que quelqu'un n'a pas voulu oublier.",
+   "traits": {
+    "enthousiasme": 0.45,
+    "scepticisme": 0.05,
+    "humour": 0.1,
+    "technicite": 0.1,
+    "poesie": 0.95
+   }
+  },
+  {
+   "id": "reponse-19",
+   "kind": "reply",
+   "artwork": null,
+   "room": null,
+   "text": "Ça me fait penser à une graine : petite au début, et puis une forêt.",
+   "traits": {
+    "enthousiasme": 0.45,
+    "scepticisme": 0.05,
+    "humour": 0.1,
+    "technicite": 0.1,
+    "poesie": 0.95
+   }
+  },
+  {
+   "id": "reponse-20",
+   "kind": "reply",
+   "artwork": null,
+   "room": null,
+   "text": "On ne regarde pas une œuvre, c'est elle qui nous regarde, un peu.",
+   "traits": {
+    "enthousiasme": 0.45,
+    "scepticisme": 0.05,
+    "humour": 0.1,
+    "technicite": 0.1,
+    "poesie": 0.95
+   }
+  }
+ ]
+}

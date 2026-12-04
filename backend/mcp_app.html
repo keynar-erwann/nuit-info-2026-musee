@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Musée des réussites de l'Humanité</title>
+<style>
+  /* MCP App du musée : un seul fichier, aucune ressource externe (CSP stricte de l'hôte). */
+  :root {
+    --bg: #0e1222; --bg2: #161b31; --card: #1b2140; --line: rgba(232, 200, 120, .22);
+    --ink: #f4efe2; --muted: #b3b0c2; --gold: #e3bf6a; --gold2: #b98f35; --accent: #8f7bff;
+    --danger: #ff8d8d; --ok: #7fe0a8; --radius: 16px;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color-scheme: dark;
+  }
+  :root[data-theme="light"] {
+    --bg: #f7f1e3; --bg2: #efe6d2; --card: #fffaf0; --line: rgba(140, 100, 20, .25);
+    --ink: #231d12; --muted: #6b6455; --gold: #9a7420; --gold2: #7a5a12; --accent: #5b46d6;
+    --danger: #b3261e; --ok: #1d7a46;
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  html { background: var(--bg); }
+  body {
+    font-family: var(--sans); color: var(--ink); background: var(--bg);
+    background-image: radial-gradient(1200px 400px at 50% -120px, rgba(227, 191, 106, .16), transparent 70%);
+    font-size: 15px; line-height: 1.5; -webkit-font-smoothing: antialiased;
+  }
+  #app { max-width: 880px; margin: 0 auto; padding: 18px 16px 22px; }
+  button, input, textarea { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 8px; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+  /* En-tête */
+  .masthead { text-align: center; padding: 6px 0 14px; }
+  .eyebrow { letter-spacing: .28em; text-transform: uppercase; font-size: 11px; color: var(--gold); margin: 0 0 6px; }
+  h1 { font-family: var(--serif); font-weight: 600; font-size: clamp(22px, 4.6vw, 32px); margin: 0; letter-spacing: .01em; }
+  .tagline { color: var(--muted); margin: 4px 0 0; font-style: italic; font-family: var(--serif); }
+  .rule { height: 1px; margin: 14px auto 0; max-width: 420px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent); position: relative; }
+  .rule::after { content: "◆"; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -52%);
+    color: var(--gold); background: var(--bg); padding: 0 10px; font-size: 10px; }
+
+  /* Navigation */
+  .nav { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin: 16px 0 6px; }
+  .chip {
+    border: 1px solid var(--line); background: transparent; border-radius: 999px; padding: 6px 14px;
+    font-size: 13px; color: var(--muted); transition: background .15s, color .15s, border-color .15s;
+    display: inline-flex; align-items: center; gap: 7px;
+  }
+  .chip:hover { color: var(--ink); border-color: var(--gold); }
+  .chip[aria-pressed="true"] { background: var(--gold); border-color: var(--gold); color: #1b1505; font-weight: 600; }
+  .chip .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--c, var(--gold)); box-shadow: 0 0 0 2px rgba(255,255,255,.14); }
+  .chip.ghost { border-style: dashed; }
+
+  /* Salles et cartes */
+  .room { margin-top: 22px; }
+  .room-head { display: flex; align-items: baseline; gap: 10px; border-bottom: 1px solid var(--line); padding-bottom: 6px; }
+  .room-head h2 { font-family: var(--serif); font-size: 19px; margin: 0; font-weight: 600; }
+  .room-head .bar { width: 26px; height: 4px; border-radius: 2px; background: var(--c); align-self: center; }
+  .room-head .count { margin-left: auto; color: var(--muted); font-size: 12px; }
+  .room-desc { color: var(--muted); margin: 6px 0 12px; font-size: 13.5px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 14px; }
+  .card {
+    text-align: left; padding: 0; border: 1px solid var(--line); background: var(--card); border-radius: var(--radius);
+    overflow: hidden; display: flex; flex-direction: column; transition: transform .18s, box-shadow .18s, border-color .18s;
+    box-shadow: 0 1px 0 rgba(255,255,255,.04) inset;
+  }
+  .card:hover, .card:focus-visible { transform: translateY(-3px); border-color: var(--gold); box-shadow: 0 10px 26px rgba(0,0,0,.35); }
+  .art {
+    aspect-ratio: 4 / 3; display: grid; place-items: center; position: relative; font-size: 46px;
+    background:
+      radial-gradient(circle at 50% 42%, rgba(255,255,255,.34), transparent 58%),
+      linear-gradient(160deg, color-mix(in srgb, var(--c) 82%, #fff 0%), color-mix(in srgb, var(--c) 55%, #05060f));
+    box-shadow: inset 0 0 0 5px rgba(0,0,0,.18), inset 0 0 0 6px rgba(227,191,106,.55);
+  }
+  .art span { filter: drop-shadow(0 4px 8px rgba(0,0,0,.35)); }
+  .badge {
+    position: absolute; top: 9px; right: 9px; font-size: 10px; letter-spacing: .14em; font-weight: 700;
+    background: #12142a; color: #ffd98a; border: 1px solid #ffd98a; border-radius: 6px; padding: 2px 6px;
+  }
+  .year { position: absolute; left: 9px; top: 9px; font-family: var(--serif); font-size: 13px; color: #fff;
+    background: rgba(0,0,0,.34); border-radius: 6px; padding: 1px 7px; }
+  .card-body { padding: 10px 12px 12px; }
+  .card h3 { margin: 0; font-family: var(--serif); font-size: 15px; font-weight: 600; line-height: 1.25; }
+  .card p { margin: 5px 0 0; color: var(--muted); font-size: 12.5px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+  /* Fiche d'œuvre */
+  .hero {
+    border-radius: 20px; overflow: hidden; border: 1px solid var(--line); background: var(--card);
+    display: grid; grid-template-columns: minmax(150px, 230px) 1fr;
+  }
+  .hero .art { aspect-ratio: auto; min-height: 210px; font-size: 76px; }
+  .hero-body { padding: 18px 20px; }
+  .hero-body h2 { font-family: var(--serif); font-size: clamp(20px, 3.6vw, 27px); margin: 2px 0 4px; line-height: 1.2; }
+  .meta { color: var(--muted); font-size: 13px; }
+  .meta b { color: var(--gold); font-weight: 600; }
+  .lead { font-family: var(--serif); font-size: 16.5px; margin: 12px 0 0; }
+  .section { margin-top: 18px; }
+  .section h3 { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); margin: 0 0 6px; }
+  .section p { margin: 0; }
+  .impact { border-left: 3px solid var(--gold); padding: 10px 14px; background: color-mix(in srgb, var(--gold) 9%, transparent); border-radius: 0 12px 12px 0; }
+  .future-note { margin-top: 12px; font-size: 13px; color: #ffd98a; background: rgba(255, 217, 138, .09); border: 1px dashed rgba(255, 217, 138, .5); border-radius: 12px; padding: 8px 12px; }
+  :root[data-theme="light"] .future-note { color: #7a5a12; }
+  .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .btn {
+    border: 1px solid var(--line); background: transparent; border-radius: 10px; padding: 8px 14px; font-size: 13.5px;
+    transition: background .15s, border-color .15s;
+  }
+  .btn:hover { border-color: var(--gold); }
+  .btn.primary { background: linear-gradient(180deg, var(--gold), var(--gold2)); border-color: var(--gold2); color: #1b1505; font-weight: 600; }
+  .btn[disabled] { opacity: .55; cursor: progress; }
+  .back { margin-bottom: 12px; }
+
+  /* Avis des visiteurs */
+  .opinions { display: grid; gap: 10px; }
+  .opinion { display: grid; grid-template-columns: 38px 1fr; gap: 10px; align-items: start; }
+  .avatar { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; color: #10121f;
+    background: var(--c, var(--gold)); font-family: var(--serif); }
+  .bubble { background: var(--card); border: 1px solid var(--line); border-radius: 4px 14px 14px 14px; padding: 8px 12px; }
+  .bubble .who { font-size: 12px; color: var(--muted); }
+  .bubble .who b { color: var(--ink); }
+
+  /* Livre d'or */
+  .book { display: grid; gap: 12px; margin-top: 16px; }
+  .entry { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px; position: relative; }
+  .entry::before { content: "“"; position: absolute; left: 10px; top: -6px; font-family: var(--serif); font-size: 44px; color: var(--gold); opacity: .55; }
+  .entry p { margin: 0 0 6px; font-family: var(--serif); font-size: 16px; padding-left: 18px; }
+  .entry .sig { font-size: 12.5px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px 12px; padding-left: 18px; }
+  .entry .sig b { color: var(--ink); }
+  .tag { font-size: 10.5px; border: 1px solid var(--line); border-radius: 999px; padding: 0 7px; }
+  form.sign { margin-top: 18px; background: var(--bg2); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; display: grid; gap: 10px; }
+  form.sign h3 { margin: 0; font-family: var(--serif); font-size: 17px; }
+  .row { display: grid; grid-template-columns: 1fr 150px; gap: 10px; }
+  label { font-size: 12px; color: var(--muted); display: grid; gap: 4px; }
+  input, textarea { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; width: 100%; }
+  textarea { resize: vertical; min-height: 64px; }
+  .hint { font-size: 12px; color: var(--muted); margin: 0; }
+  .status { min-height: 20px; font-size: 13px; margin: 8px 0 0; }
+  .status.err { color: var(--danger); } .status.ok { color: var(--ok); }
+  .empty, .loading { text-align: center; color: var(--muted); padding: 34px 10px; font-family: var(--serif); font-style: italic; }
+  .foot { margin-top: 22px; text-align: center; font-size: 11.5px; color: var(--muted); }
+  .codebar { display: flex; gap: 8px; align-items: end; flex-wrap: wrap; margin-top: 12px; }
+  .codebar label { flex: 0 0 170px; }
+  .code-input { text-transform: uppercase; letter-spacing: .18em; font-family: ui-monospace, Consolas, monospace; }
+
+  @media (max-width: 560px) {
+    .hero { grid-template-columns: 1fr; } .hero .art { min-height: 150px; }
+    .row { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<main id="app"><p class="loading">Ouverture des portes du musée…</p></main>
+<script>
+(() => {
+  'use strict';
+  // --- Pont MCP Apps : JSON-RPC 2.0 par postMessage avec l'hôte (Claude, ChatGPT, VS Code…) ---
+  const host = window.parent;
+  let nextId = 1;
+  const pending = new Map();
+  const handlers = {};
+  const send = (msg) => host.postMessage({ jsonrpc: '2.0', ...msg }, '*');
+  const request = (method, params = {}) => new Promise((resolve, reject) => {
+    const id = nextId++;
+    pending.set(id, { resolve, reject });
+    send({ id, method, params });
+    setTimeout(() => { if (pending.delete(id)) reject(new Error('Pas de réponse de l\'hôte')); }, 40000);
+  });
+  const notify = (method, params = {}) => send({ method, params });
+  window.addEventListener('message', (ev) => {
+    if (ev.source !== host) return;
+    const msg = ev.data;
+    if (!msg || msg.jsonrpc !== '2.0') return;
+    if (msg.id !== undefined && !msg.method) {
+      const p = pending.get(msg.id);
+      if (!p) return;
+      pending.delete(msg.id);
+      msg.error ? p.reject(new Error(msg.error.message || 'Erreur')) : p.resolve(msg.result);
+    } else if (msg.method) {
+      const fn = handlers[msg.method];
+      const result = fn ? fn(msg.params || {}) : undefined;
+      if (msg.id !== undefined) send({ id: msg.id, result: result || {} });
+    }
+  });
+
+  // --- État ---
+  const state = { gallery: null, roomFilter: null, code: '', canCallTools: true };
+  const root = document.getElementById('app');
+
+  // Petite fabrique d'éléments : tout le contenu passe par textContent (jamais innerHTML).
+  function el(tag, props = {}, ...children) {
+    const node = document.createElement(tag);
+    for (const [k, v] of Object.entries(props)) {
+      if (v == null || v === false) continue;
+      if (k === 'class') node.className = v;
+      else if (k === 'text') node.textContent = v;
+      else if (k === 'style') node.style.cssText = v;
+      else if (k.startsWith('on')) node.addEventListener(k.slice(2), v);
+      else node.setAttribute(k, v === true ? '' : v);
+    }
+    for (const c of children.flat()) if (c != null && c !== false) node.append(c.nodeType ? c : document.createTextNode(c));
+    return node;
+  }
+  const safeColor = (c, fallback = '#8f7bff') => (/^#[0-9a-f]{3,8}$/i.test(c || '') ? c : fallback);
+  const setView = (...nodes) => { root.replaceChildren(...nodes.flat().filter(Boolean)); reportSize(); };
+  function reportSize() {
+    requestAnimationFrame(() => notify('ui/notifications/size-changed', {
+      // Hauteur du contenu (pas celle de l'iframe) : le cadre peut aussi rétrécir.
+      width: Math.ceil(document.body.getBoundingClientRect().width), height: Math.ceil(document.body.getBoundingClientRect().height),
+    }));
+  }
+  new ResizeObserver(reportSize).observe(document.body);
+
+  function payload(result) {
+    // Résultat d'un tool : structuredContent, sinon le JSON du premier bloc texte.
+    if (!result) return null;
+    if (result.structuredContent) return result.structuredContent;
+    const text = (result.content || []).find((c) => c.type === 'text')?.text;
+    try { return text ? JSON.parse(text) : null; } catch { return null; }
+  }
+  async function callTool(name, args = {}) {
+    const result = await request('tools/call', { name, arguments: args });
+    const data = payload(result);
+    if (result?.isError) throw new Error((result.content || []).map((c) => c.text).join(' ') || 'Erreur du serveur');
+    return data;
+  }
+
+  // --- Vues ---
+  function masthead(info, sub) {
+    return el('header', { class: 'masthead' },
+      el('p', { class: 'eyebrow', text: sub || 'Galerie interactive' }),
+      el('h1', { text: info?.name || "Musée des réussites de l'Humanité" }),
+      info?.tagline && el('p', { class: 'tagline', text: info.tagline }),
+      el('div', { class: 'rule', role: 'presentation' }));
+  }
+  function artTile(a, big) {
+    return el('div', { class: 'art', style: `--c:${safeColor(a.color)}`, 'aria-hidden': 'true' },
+      el('span', { text: a.icon || '✦' }),
+      !big && a.year && el('span', { class: 'year', text: String(a.year) }),
+      a.fictional && el('span', { class: 'badge', text: 'FUTUR' }));
+  }
+  const footer = () => el('p', { class: 'foot', text: 'Données du musée 3D en direct · les œuvres « FUTUR » sont des souvenirs imaginés (2027–2046)' });
+
+  function renderGallery(data) {
+    state.gallery = data;
+    const rooms = data.salles || [];
+    const shown = state.roomFilter ? rooms.filter((r) => r.id === state.roomFilter) : rooms;
+    const chip = (label, id, color) => el('button', {
+      class: 'chip', type: 'button', 'aria-pressed': String(state.roomFilter === id),
+      onclick: () => { state.roomFilter = id; renderGallery(data); },
+    }, color && el('span', { class: 'dot', style: `--c:${safeColor(color)}` }), label);
+    setView(
+      masthead(data.musee),
+      el('nav', { class: 'nav', 'aria-label': 'Salles' },
+        chip('Toutes les salles', null),
+        rooms.map((r) => chip(r.name, r.id, r.color)),
+        el('button', { class: 'chip ghost', type: 'button', onclick: openGuestbook }, '✒️ Livre d\'or')),
+      shown.map((room) => el('section', { class: 'room', style: `--c:${safeColor(room.color)}` },
+        el('div', { class: 'room-head' },
+          el('span', { class: 'bar' }), el('h2', { text: room.name }),
+          el('span', { class: 'count', text: `${(room.oeuvres || []).length} œuvre${(room.oeuvres || []).length > 1 ? 's' : ''}` })),
+        el('p', { class: 'room-desc', text: room.description || '' }),
+        el('div', { class: 'grid' }, (room.oeuvres || []).map((a) => el('button', {
+          class: 'card', type: 'button', 'aria-label': `${a.title}, ${a.year}${a.fictional ? ', souvenir du futur' : ''}`,
+          onclick: () => openArtwork(a.id),
+        }, artTile(a), el('div', { class: 'card-body' }, el('h3', { text: a.title }), el('p', { text: a.summary || '' }))))))),
+      footer());
+  }
+
+  function codeField() {
+    const input = el('input', {
+      class: 'code-input', maxlength: '8', placeholder: 'K7M2QX', value: state.code, autocomplete: 'off',
+      oninput: (e) => { state.code = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, ''); e.target.value = state.code; },
+    });
+    return { input, label: el('label', {}, 'Code de visite (affiché dans le musée 3D)', input) };
+  }
+
+  function renderArtwork(a) {
+    const status = el('p', { class: 'status', role: 'status' });
+    const say = (text, kind) => { status.textContent = text; status.className = `status ${kind || ''}`; reportSize(); };
+    const opinions = el('div', { class: 'opinions' }, el('p', { class: 'hint', text: 'Les visiteurs arrivent…' }));
+    const code = codeField();
+    const tp = el('button', { class: 'btn primary', type: 'button', text: '🚶 M\'y emmener dans le musée 3D' });
+    tp.addEventListener('click', async () => {
+      if (state.code.length < 4) { say('Entrez le code de visite affiché dans le musée 3D.', 'err'); code.input.focus(); return; }
+      tp.disabled = true; say('Demande envoyée : acceptez-la dans le musée 3D (touche O)…');
+      try {
+        const r = await callTool('teleporter_visiteur', { code_visite: state.code, oeuvre: a.id });
+        say(r?.detail || r?.erreur || 'Réponse inattendue.', r?.ok ? 'ok' : 'err');
+      } catch (err) { say(err.message, 'err'); }
+      tp.disabled = false;
+    });
+    setView(
+      el('button', { class: 'btn back', type: 'button', onclick: openGallery }, '← Toute la galerie'),
+      el('article', {},
+        el('div', { class: 'hero' }, artTile(a, true),
+          el('div', { class: 'hero-body' },
+            el('p', { class: 'eyebrow', text: a.salle?.name || 'Œuvre' }),
+            el('h2', { text: a.title }),
+            el('p', { class: 'meta' }, el('b', { text: String(a.year) }), a.authors ? ` · ${a.authors}` : ''),
+            el('p', { class: 'lead', text: a.summary || '' }),
+            a.fictional && el('p', { class: 'future-note', text: '✦ Souvenir du futur : cette œuvre est imaginée, elle n\'a pas encore eu lieu.' }))),
+        a.details && el('section', { class: 'section' }, el('h3', { text: 'Histoire' }), el('p', { text: a.details })),
+        a.impact && el('section', { class: 'section' }, el('h3', { text: 'Impact sur l\'Humanité' }), el('p', { class: 'impact', text: a.impact })),
+        el('section', { class: 'section' }, el('h3', { text: 'Ce qu\'en disent les visiteurs' }), opinions),
+        el('section', { class: 'section' }, el('h3', { text: 'Aller la voir' }),
+          el('div', { class: 'codebar' }, code.label, tp,
+            el('button', { class: 'btn', type: 'button', onclick: () => request('ui/message', {
+              role: 'user', content: [{ type: 'text', text: `Raconte-moi « ${a.title} » comme un guide du musée.` }],
+            }).catch(() => say('L\'hôte n\'accepte pas les messages de l\'application.', 'err')) }, '💬 Demander à l\'IA d\'en parler')),
+          status)),
+      footer());
+    callTool('avis_des_visiteurs', { oeuvre: a.id }).then((d) => {
+      const list = d?.contenu_musee?.avis || [];
+      opinions.replaceChildren(...(list.length ? list.map((o) => el('div', { class: 'opinion' },
+        el('div', { class: 'avatar', style: `--c:${safeColor(o.tint, '#e3bf6a')}`, 'aria-hidden': 'true', text: (o.visiteur || '?')[0] }),
+        el('div', { class: 'bubble' }, el('div', { class: 'who' }, el('b', { text: o.visiteur }), o.role ? ` · ${o.role}` : ''), el('div', { text: o.avis }))))
+        : [el('p', { class: 'hint', text: 'Aucun visiteur devant cette œuvre pour l\'instant.' })]));
+      reportSize();
+    }).catch(() => { opinions.replaceChildren(el('p', { class: 'hint', text: 'Avis indisponibles dans ce client.' })); reportSize(); });
+  }
+
+  function renderGuestbook(data) {
+    const messages = data.messages || [];
+    const status = el('p', { class: 'status', role: 'status' });
+    const name = el('input', { maxlength: '40', required: true, autocomplete: 'name' });
+    const text = el('textarea', { maxlength: '280', required: true });
+    const code = codeField();
+    const submit = el('button', { class: 'btn primary', type: 'submit', text: 'Signer le livre d\'or' });
+    const form = el('form', { class: 'sign', onsubmit: async (e) => {
+      e.preventDefault();
+      submit.disabled = true; status.className = 'status'; status.textContent = 'Envoi…';
+      try {
+        const r = await callTool('signer_livre_or', { nom: name.value, message: text.value, code_visite: state.code || null });
+        if (!r?.ok) throw new Error(r?.erreur || 'Refusé');
+        renderGuestbook((await callTool('lire_livre_or', {})).contenu_musee);
+        return;
+      } catch (err) { status.className = 'status err'; status.textContent = err.message; }
+      submit.disabled = false; reportSize();
+    } },
+      el('h3', { text: 'Laisser un mot' }),
+      el('div', { class: 'row' }, el('label', {}, 'Votre nom', name), code.label),
+      el('label', {}, 'Votre message (280 caractères)', text),
+      el('p', { class: 'hint', text: 'Le code de visite prouve que vous êtes dans le musée : il est affiché dans le musée 3D.' }),
+      el('div', {}, submit), status);
+    setView(
+      el('button', { class: 'btn back', type: 'button', onclick: openGallery }, '← Toute la galerie'),
+      masthead(state.gallery?.musee, 'Livre d\'or'),
+      messages.length
+        ? el('div', { class: 'book' }, messages.map((m) => el('div', { class: 'entry' },
+            el('p', { text: m.message }),
+            el('div', { class: 'sig' }, el('span', {}, '— ', el('b', { text: m.name })),
+              m.date && el('span', { text: new Date(m.date).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }) }),
+              m.artwork && el('span', { class: 'tag', text: m.artwork }),
+              m.via === 'ia' && el('span', { class: 'tag', text: 'via une IA' })))))
+        : el('p', { class: 'empty', text: 'Le livre d\'or est encore vierge. À vous l\'honneur.' }),
+      form, footer());
+  }
+
+  const loading = (text) => setView(el('p', { class: 'loading', text }));
+  const failure = (err) => setView(el('p', { class: 'empty', text: `Impossible d'afficher cette vue (${err.message}).` }),
+    el('div', { style: 'text-align:center' }, el('button', { class: 'btn', type: 'button', onclick: openGallery }, 'Revenir à la galerie')));
+  async function openGallery() {
+    if (state.gallery) return renderGallery(state.gallery);
+    loading('Ouverture des portes du musée…');
+    try { renderGallery((await callTool('explorer_musee', {})).contenu_musee); } catch (err) { failure(err); }
+  }
+  async function openArtwork(id) {
+    loading('On décroche le cartel…');
+    try {
+      const d = await callTool('consulter_oeuvre', { oeuvre: id });
+      if (!d?.contenu_musee) throw new Error(d?.erreur || 'œuvre introuvable');
+      renderArtwork(d.contenu_musee);
+    } catch (err) { failure(err); }
+  }
+  async function openGuestbook() {
+    loading('On ouvre le livre d\'or…');
+    try { renderGuestbook((await callTool('lire_livre_or', {})).contenu_musee); } catch (err) { failure(err); }
+  }
+
+  function showResult(result) {
+    const d = payload(result);
+    if (!d) return;
+    if (d.erreur && !d.contenu_musee) return setView(el('p', { class: 'empty', text: d.erreur }));
+    if (d.vue === 'galerie') renderGallery(d.contenu_musee);
+    else if (d.vue === 'oeuvre') renderArtwork(d.contenu_musee);
+    else if (d.vue === 'livre_or') renderGuestbook(d.contenu_musee);
+  }
+
+  // --- Thème de l'hôte ---
+  function applyContext(ctx) {
+    if (!ctx) return;
+    if (ctx.theme) document.documentElement.dataset.theme = ctx.theme === 'light' ? 'light' : 'dark';
+    const font = ctx.styles?.variables?.['--font-sans'];
+    if (font) document.documentElement.style.setProperty('--sans', font);
+  }
+
+  handlers['ui/notifications/tool-result'] = showResult;
+  handlers['ui/notifications/tool-input'] = () => {};
+  handlers['ui/notifications/tool-cancelled'] = () => setView(el('p', { class: 'empty', text: 'Demande annulée.' }));
+  handlers['ui/notifications/host-context-changed'] = applyContext;
+  handlers['ui/resource-teardown'] = () => ({});
+  handlers['ping'] = () => ({});
+
+  request('ui/initialize', {
+    protocolVersion: '2026-01-26',
+    appInfo: { name: 'musee-2046', version: '1.0.0' },
+    appCapabilities: {},
+  }).then((res) => {
+    applyContext(res?.hostContext);
+    notify('ui/notifications/initialized');
+    reportSize();
+  }).catch(() => {
+    // Ouvert hors d'un hôte MCP Apps : rien à afficher de plus.
+    setView(el('p', { class: 'empty', text: 'Cette interface s\'affiche dans un client compatible MCP Apps.' }));
+  });
+})();
+</script>
+</body>
+</html>

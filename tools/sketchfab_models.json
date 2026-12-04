@@ -1,0 +1,42 @@
+{
+  "max_faces": 8000,
+  "models": {
+    "rocket": {
+      "query": "low poly rocket",
+      "uid": "96858de4225f42048c88be630697f9cb",
+      "rotation": [
+        0,
+        0,
+        45
+      ]
+    },
+    "vaccine": {
+      "query": "low poly syringe",
+      "uid": "2031ac8e897f46938a8c143ceed01f31"
+    },
+    "phone": {
+      "query": "low poly smartphone",
+      "uid": "4ff99cf17b164e7b9790638c5d2ef4ce"
+    },
+    "chip": {
+      "query": "low poly raspberry pi",
+      "uid": "bb6c361826de461e8cd83645dac36e9e"
+    },
+    "turbine": {
+      "query": "low poly wind turbine",
+      "uid": "f6e2e03df1c74347afad54ce0b34b8d0"
+    },
+    "telescope": {
+      "query": "james webb space telescope",
+      "uid": "4d9478e1b2b34d7a90c04d74b3e859c9"
+    },
+    "heart": {
+      "query": "low poly anatomical heart",
+      "uid": "5256d484c0774fd3bd614707b71bc74f"
+    },
+    "helmet": {
+      "query": "low poly space helmet",
+      "uid": "c03894b2a2364c8b9ec31153ca19fea5"
+    }
+  }
+}
