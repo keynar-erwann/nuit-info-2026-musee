@@ -38,7 +38,8 @@ export function createVisit({ getArtworkId, teleport, canPrompt, startCard }) {
   const startCode = el('p', { class: 'visit-start hidden' });
   const bookButton = el('button', { class: 'btn', type: 'button', text: 'Livre d\'or', onclick: () => openBook() });
   document.body.append(badge);
-  startCard.querySelector('.start-actions')?.append(bookButton);
+  const connectButton = el('button', { class: 'btn btn-ai', type: 'button', text: '✨ Connecter mon IA', onclick: () => openConnect() });
+  startCard.querySelector('.start-actions')?.append(connectButton, bookButton);
   startCard.querySelector('.controls-help')?.after(startCode);
 
   function showCode() {
@@ -177,9 +178,80 @@ export function createVisit({ getArtworkId, teleport, canPrompt, startCard }) {
     name.focus();
   }
 
+  // --- « Connecter mon IA » : brancher Claude, ChatGPT… sur le serveur MCP du musée ---------------
+  const MCP_URL = `${location.origin}/mcp/`;
+  const isLocal = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
+  const connect = el('section', { id: 'connect-ai', class: 'panel connect hidden', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Connecter mon IA' });
+  document.body.append(connect);
+  const closeConnect = () => { connect.classList.add('hidden'); connectButton.focus(); };
+  connect.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.stopPropagation(); closeConnect(); } });
+
+  function copyRow(label, value, { mono = true } = {}) {
+    const status = el('span', { class: 'connect-copied', role: 'status' });
+    const button = el('button', { class: 'btn btn-small', type: 'button', text: 'Copier', onclick: async () => {
+      try {
+        await navigator.clipboard.writeText(value);
+        status.textContent = 'Copié !';
+      } catch {
+        status.textContent = 'Sélectionnez le texte et copiez-le.';
+      }
+      setTimeout(() => { status.textContent = ''; }, 2500);
+    } });
+    return el('div', { class: 'connect-row' },
+      el('span', { class: 'connect-label', text: label }),
+      el('div', { class: 'connect-value' }, el(mono ? 'code' : 'span', { text: value }), button),
+      status);
+  }
+  function steps(title, items, link) {
+    return el('details', { class: 'connect-client' },
+      el('summary', { text: title }),
+      el('ol', {}, items.map((item) => el('li', {}, item))),
+      link && el('p', {}, el('a', { href: link.href, target: '_blank', rel: 'noopener', text: link.text })));
+  }
+
+  function openConnect() {
+    const cursorConfig = btoa(JSON.stringify({ url: MCP_URL }));
+    const vscodeConfig = encodeURIComponent(JSON.stringify({ name: 'musee-2046', type: 'http', url: MCP_URL }));
+    const codeText = code ?? '······';
+    connect.replaceChildren(
+      el('button', { class: 'close', type: 'button', 'aria-label': 'Fermer', text: '×', onclick: closeConnect }),
+      el('h2', { text: 'Connecter mon IA' }),
+      el('p', { class: 'guestbook-hint', text: 'Branchez votre assistant (Claude, ChatGPT, Cursor…) sur le musée : il pourra le parcourir, vous y guider et signer le livre d\'or pour vous.' }),
+      isLocal && el('p', { class: 'connect-warning', text: 'Vous êtes sur une adresse locale : Claude et ChatGPT en ligne ne peuvent pas la joindre. Utilisez le musée en ligne, ou un client installé sur ce poste (Claude Code, Cursor).' }),
+      copyRow('1. Adresse du serveur MCP du musée', MCP_URL),
+      copyRow('2. Votre code de visite (à donner à l\'IA pour qu\'elle agisse ici)', codeText),
+      el('h3', { text: '3. Ajoutez le musée dans votre assistant' }),
+      steps('Claude (claude.ai ou application)', [
+        'Ouvrez Paramètres → Connecteurs.',
+        'Choisissez « Ajouter un connecteur personnalisé ».',
+        'Nom : Musée 2046 · URL : collez l\'adresse du serveur MCP.',
+        'Dans une conversation, activez le connecteur puis parlez au musée.',
+      ], { href: 'https://claude.ai/settings/connectors', text: 'Ouvrir les connecteurs de Claude ↗' }),
+      steps('ChatGPT', [
+        'Ouvrez Paramètres → Applications et connecteurs.',
+        'Activez le mode développeur (Paramètres avancés) si « Créer » n\'apparaît pas.',
+        'Créez un connecteur : nom Musée 2046, URL du serveur MCP, sans authentification.',
+        'Dans une conversation, ajoutez le connecteur depuis le menu « + ».',
+      ], { href: 'https://chatgpt.com/#settings/Connectors', text: 'Ouvrir les connecteurs de ChatGPT ↗' }),
+      el('details', { class: 'connect-client' },
+        el('summary', { text: 'Cursor, VS Code, Claude Code' }),
+        el('p', {},
+          el('a', { class: 'btn btn-small', href: `cursor://anysphere.cursor-deeplink/mcp/install?name=musee-2046&config=${cursorConfig}`, text: 'Installer dans Cursor' }), ' ',
+          el('a', { class: 'btn btn-small', href: `vscode:mcp/install?${vscodeConfig}`, text: 'Installer dans VS Code' })),
+        copyRow('Claude Code (terminal)', `claude mcp add --transport http musee-2046 ${MCP_URL}`)),
+      el('h3', { text: '4. Essayez' }),
+      copyRow('Une visite guidée', `Mon code de visite du Musée 2046 est ${codeText}. Emmène-moi voir le télescope James Webb et raconte-le-moi.`, { mono: false }),
+      copyRow('La galerie', 'Fais-moi visiter le Musée 2046 : montre-moi la galerie.', { mono: false }),
+      el('p', { class: 'guestbook-hint', text: 'Rien ne bouge sans vous : chaque déplacement proposé par l\'IA s\'affiche ici et attend votre accord (touche O).' }),
+    );
+    connect.classList.remove('hidden');
+    connect.querySelector('.connect-value button')?.focus();
+  }
+
   return {
     get code() { return code; },
     get prompting() { return Boolean(prompt); },
     openBook,
+    openConnect,
   };
 }
