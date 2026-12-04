@@ -31,7 +31,7 @@ Musée virtuel **3D à la première personne** dans le navigateur :
 
 ## Serveur MCP (défi Cyberg) : fait
 
-`backend/mcp_server.py` : 10 tools, dont 3 qui agissent (`signer_livre_or`, `teleporter_visiteur`, `supprimer_message_livre_or`). Règles de sécurité et état partagé avec le site dans `backend/actions.py` (code de visite affiché par `frontend/src/visit.js`, clé `MCP_API_KEY`, confirmation en deux temps, accord du visiteur dans le navigateur). **MCP App** : `backend/mcp_app.html` servi en `ui://musee/app.html` (galerie, fiche d'œuvre, livre d'or), un seul fichier sans ressource externe, protocole MCP Apps écrit à la main (postMessage JSON-RPC). Reste à faire : mettre le site en ligne.
+`backend/mcp_server.py` : 10 tools, dont 3 qui agissent (`signer_livre_or`, `teleporter_visiteur`, `supprimer_message_livre_or`). Règles de sécurité et état partagé avec le site dans `backend/actions.py` (code de visite affiché par `frontend/src/visit.js`, clé `MCP_API_KEY`, confirmation en deux temps, accord du visiteur dans le navigateur). **MCP App** : `backend/mcp_app.html` servi en `ui://musee/app.html` (galerie, fiche d'œuvre, livre d'or), un seul fichier sans ressource externe, protocole MCP Apps écrit à la main (postMessage JSON-RPC). En ligne sur Cloud Run (projet Google `projet-499206`, service `musee-2046`, voir README).
 
 ## Exigences du défi MCP (à ne pas oublier)
 

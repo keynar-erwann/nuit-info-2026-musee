@@ -1,0 +1,6 @@
+# Construit l'image du site + serveur MCP (Dockerfile.web) sur Google Cloud Build.
+steps:
+  - name: gcr.io/cloud-builders/docker
+    args: ["build", "-f", "Dockerfile.web", "-t", "europe-west1-docker.pkg.dev/$PROJECT_ID/musee/musee-web:v1", "."]
+images: ["europe-west1-docker.pkg.dev/$PROJECT_ID/musee/musee-web:v1"]
+timeout: 1200s

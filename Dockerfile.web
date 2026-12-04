@@ -1,4 +1,4 @@
-# Image du serveur web du musée (site 3D compilé + API + serveur MCP) pour Koyeb ou tout hébergeur Docker.
+# Image du serveur web du musée (site 3D compilé + API + serveur MCP) pour Cloud Run ou tout hébergeur Docker.
 # L'agent vocal des PNJ a sa propre image (Dockerfile, déployée sur LiveKit Cloud).
 
 # 1. Compilation du front (Vite)

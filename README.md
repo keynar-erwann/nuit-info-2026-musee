@@ -134,20 +134,27 @@ demande puis gardé dans `backend/cache/tts/`. Muettes pendant une conversation 
 
 URL du serveur : **`http://127.0.0.1:8000/mcp/`** (transport *streamable HTTP*).
 
-**Serveur en ligne sur Koyeb** (adresse fixe) : `Dockerfile.web` construit une seule image avec le
-site 3D compilé, l'API et le serveur MCP (testée : 134 Mo de mémoire, l'offre gratuite en donne 512).
+**Serveur en ligne** (Google Cloud Run) :
 
-1. Sur [koyeb.com](https://www.koyeb.com) : *Create Service → GitHub*, choisir ce dépôt, branche `main`.
-2. *Builder* : **Dockerfile**, emplacement du Dockerfile : `Dockerfile.web`.
-3. *Environment variables* (type *Secret*) : `LIVEKIT_URL`, `LIVEKIT_API_KEY`, `LIVEKIT_API_SECRET`,
-   `MCP_API_KEY`, avec les valeurs du `.env`.
-4. *Exposed port* : `8000` (HTTP) ; *Health check* : HTTP sur `/api/museum` ; instance *Free*,
-   région Francfort, **une seule instance**.
-5. Le serveur MCP répond sur `https://<nom-de-l-app>.koyeb.app/mcp/`.
+- Site : <https://musee-2046-51745918307.europe-west1.run.app>
+- Serveur MCP : **`https://musee-2046-51745918307.europe-west1.run.app/mcp/`**
 
-Offre gratuite : le service s'endort sans visite (le premier accès le réveille en quelques
-secondes) et son disque est effacé à chaque redéploiement (livre d'or remis à zéro). Une seule
-instance : les visites en cours vivent en mémoire. La même image tourne sur tout hébergeur Docker :
+```bash
+claude mcp add --transport http musee-2046 https://musee-2046-51745918307.europe-west1.run.app/mcp/
+```
+
+`Dockerfile.web` construit une seule image avec le site 3D compilé, l'API et le serveur MCP
+(134 Mo de mémoire mesurés). Redéployer après une modification :
+
+```bash
+gcloud builds submit . --project <projet> --config cloudbuild.yaml     # construit l'image
+gcloud run deploy musee-2046 --project <projet> --region europe-west1   --image europe-west1-docker.pkg.dev/<projet>/musee/musee-web:v1      # met en service
+```
+
+Les 4 secrets (`LIVEKIT_URL`, `LIVEKIT_API_KEY`, `LIVEKIT_API_SECRET`, `MCP_API_KEY`) sont des
+variables d'environnement du service, jamais dans le dépôt. Une seule instance (les visites en cours
+vivent en mémoire) ; elle s'endort sans visite, et le livre d'or repart alors de zéro. La même image
+tourne sur tout hébergeur Docker :
 `docker build -f Dockerfile.web -t musee-web . && docker run -p 8000:8000 --env-file .env musee-web`.
 
 **Tunnel depuis le poste local** (pour une démo rapide) :
